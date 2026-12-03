@@ -1,11 +1,13 @@
 import { MockedResponse } from '@apollo/client/testing';
 import { waitFor, screen } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import { GraphQLError } from 'graphql';
 import * as React from 'react';
 import * as Router from 'react-router';
 import { vi } from 'vitest';
 
 import {
+  DeclineEnrolmentDocument,
   EnrolmentStatus,
   EventDocument,
   EventQueueEnrolmentsDocument,
@@ -15,6 +17,7 @@ import {
   VenueDocument,
 } from '../../../generated/graphql';
 import {
+  fakeEnrolment,
   fakeEnrolments,
   fakeEvent,
   fakeEventQueueEnrolment,
@@ -295,7 +298,7 @@ const renderComponent = ({
 }: {
   routes?: string[];
   path?: string;
-  mocks?: MockedResponse<Record<string, any>>[];
+  mocks?: MockedResponse[];
 } = {}) => {
   return renderWithRoute(<OccurrenceDetailsPage />, {
     routes,
@@ -421,4 +424,70 @@ test('enrolment queue table renders correct information', async () => {
   expect(screen.getAllByText('19.8.2020')).toHaveLength(1);
   expect(screen.getAllByText('Jonossa')).toHaveLength(2);
   expect(screen.getByText('Test Guy')).toBeInTheDocument();
+});
+
+test('shows a notification when refetching enrolments fails after an enrolment is modified', async () => {
+  const declineEnrolmentMock = {
+    request: {
+      query: DeclineEnrolmentDocument,
+      variables: {
+        input: {
+          enrolmentId,
+          customMessage: 'Tapahtuma peruttu',
+        },
+      },
+    },
+    result: {
+      data: {
+        declineEnrolment: {
+          enrolment: fakeEnrolment(),
+          clientMutationId: '',
+          __typename: '__EnrolmentNode',
+        },
+      },
+    },
+  };
+  const eventsQueueEnrolmentsPermissionDeniedMock = {
+    request: eventsQueueEnrolmentsMock1.request,
+    result: {
+      errors: [
+        new GraphQLError('You do not have permission to perform this action'),
+      ],
+    },
+  };
+
+  renderComponent({
+    mocks: [
+      eventMock1,
+      occurrenceMock1,
+      eventsQueueEnrolmentsMock1,
+      declineEnrolmentMock,
+      occurrenceMock1,
+      eventsQueueEnrolmentsPermissionDeniedMock,
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+  await waitFor(() =>
+    expect(screen.getByText('Soukan kirjasto')).toBeInTheDocument()
+  );
+
+  await userEvent.click(screen.getAllByRole('button', { name: 'Valitse' })[0]);
+  await userEvent.click(
+    screen.getAllByRole('menuitem', { name: 'Jätä ilman paikkaa' })[0]
+  );
+  await userEvent.click(screen.getByLabelText('Lisää viesti'));
+  await userEvent.type(
+    screen.getByLabelText('Viesti osallistujille'),
+    'Tapahtuma peruttu'
+  );
+  await userEvent.click(screen.getByRole('button', { name: 'Lähetä' }));
+
+  expect(
+    await screen.findByText(
+      'Ilmoittautumistietojen päivittäminen epäonnistui. Lataa sivu uudelleen.'
+    )
+  ).toBeInTheDocument();
 });

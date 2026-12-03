@@ -11,6 +11,7 @@ import OccurrenceInfo from './occurrenceInfo/OccurrenceInfo';
 import styles from './occurrencePage.module.scss';
 import BackButton from '../../common/components/backButton/BackButton';
 import LoadingSpinner from '../../common/components/loadingSpinner/LoadingSpinner';
+import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
 import {
   EnrolmentFieldsFragment,
   EventQueueEnrolmentFieldsFragment,
@@ -38,6 +39,7 @@ type Params = {
 
 const OccurrenceDetailsPage: React.FC = () => {
   const { t } = useTranslation();
+  const { addNotification } = useNotificationsContext();
   const { pushWithLocale } = useNavigate();
   const locale = useLocale();
   const { search } = useLocation();
@@ -94,9 +96,24 @@ const OccurrenceDetailsPage: React.FC = () => {
     }
   };
 
+  /**
+   * Refetch the occurrence and the queued enrolments after an enrolment
+   * has been modified. The callers fire-and-forget this, so it must never
+   * reject: a failed refetch (e.g. permission denied) would otherwise become
+   * an unhandled promise rejection. The GraphQL errors themselves are still
+   * reported to Sentry by the Apollo error link.
+   */
   const handleEnrolmentsModified = async () => {
-    await refetchOccurrence();
-    await refetchQueueEnrolments();
+    const results = await Promise.allSettled([
+      refetchOccurrence(),
+      refetchQueueEnrolments(),
+    ]);
+    if (results.some((result) => result.status === 'rejected')) {
+      addNotification({
+        type: 'error',
+        label: t('occurrenceDetails.refetchEnrolmentsError'),
+      });
+    }
   };
 
   return (
