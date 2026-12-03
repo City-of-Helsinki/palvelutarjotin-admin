@@ -4,6 +4,18 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [1.23.4](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.3...palvelutarjotin-admin-v1.23.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* Sonar fixes ([d77d504](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/d77d5049304ee41c822d6c2d373518a6fb3f8215))
+
+
+### Dependencies
+
+* Bump react-router from 8.3.0 to 8.5.1 ([0f1870b](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/0f1870b7f38e082acb1329d09d17c0ae9e6e85f7))
+
 ## [1.23.3](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.2...palvelutarjotin-admin-v1.23.3) (2026-11-26)
 
 
