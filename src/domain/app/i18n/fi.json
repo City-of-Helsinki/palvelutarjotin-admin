@@ -725,6 +725,7 @@
       "labelSelectAllEnrolments": "Valitse kaikki ilmoittautumiset"
     },
     "enrolmentDetailsUpdated": "Osallistumistiedot päivitetty",
+    "refetchEnrolmentsError": "Ilmoittautumistietojen päivittäminen epäonnistui. Lataa sivu uudelleen.",
     "pageTitle": "Tapahtuma-aika",
     "textDateAndTime": "{{date}} klo {{time}}",
     "textAmountOfSeats": "{{count}} paikka",

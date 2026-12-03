@@ -720,6 +720,7 @@
       "labelSelectAllEnrolments": "Select all enrolments"
     },
     "enrolmentDetailsUpdated": "Enrolment details updated",
+    "refetchEnrolmentsError": "Failed to refresh the enrolment details. Please reload the page.",
     "pageTitle": "Event time",
     "textDateAndTime": "{{date}} at {{time}}",
     "textAmountOfSeats": "{{count}} seat",

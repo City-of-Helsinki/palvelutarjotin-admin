@@ -727,6 +727,7 @@
       "labelSelectAllEnrolments": "Välj alla anmälningar"
     },
     "enrolmentDetailsUpdated": "Registreringsinformation uppdaterad",
+    "refetchEnrolmentsError": "Det gick inte att uppdatera registreringsinformationen. Ladda om sidan.",
     "pageTitle": "Evenemangstid",
     "textDateAndTime": "{{date}} kl. {{time}}",
     "textAmountOfSeats": "{{count}} plats",
