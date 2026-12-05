@@ -4,6 +4,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [1.23.5](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.4...palvelutarjotin-admin-v1.23.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* Handle errors when refetching enrolments after modification ([cc6cc26](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/cc6cc2606518d7cf6ef658b0f58e74616fc5964a))
+
 ## [1.23.4](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.3...palvelutarjotin-admin-v1.23.4) (2026-12-03)
 
 
