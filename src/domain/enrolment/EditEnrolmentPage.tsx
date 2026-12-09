@@ -2,12 +2,6 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useParams } from 'react-router';
 
-import styles from './editEnrolmentPage.module.scss';
-import EnrolmentForm, {
-  defaultInitialValues,
-} from './enrolmentForm/EnrolmentForm';
-import { EnrolmentFormFields } from './types';
-import { getGroupSizeBoundaries, getUpdateEnrolmentPayload } from './utils';
 import BackButton from '../../common/components/backButton/BackButton';
 import LoadingSpinner from '../../common/components/loadingSpinner/LoadingSpinner';
 import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
@@ -26,6 +20,12 @@ import PageWrapper from '../app/layout/PageWrapper';
 import { ROUTES } from '../app/routes/constants';
 import { OCCURRENCE_URL_PARAMS } from '../occurrence/constants';
 import ActiveOrganisationInfo from '../organisation/activeOrganisationInfo/ActiveOrganisationInfo';
+import styles from './editEnrolmentPage.module.scss';
+import EnrolmentForm, {
+  defaultInitialValues,
+} from './enrolmentForm/EnrolmentForm';
+import { EnrolmentFormFields } from './types';
+import { getGroupSizeBoundaries, getUpdateEnrolmentPayload } from './utils';
 
 const EditorEnrolmentPage: React.FC = () => {
   const { enrolmentId, eventId } = useParams<{

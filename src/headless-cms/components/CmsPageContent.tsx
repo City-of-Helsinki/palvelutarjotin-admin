@@ -1,10 +1,10 @@
 import { HtmlToReact } from '@city-of-helsinki/react-helsinki-headless-cms';
 import React from 'react';
 
-import styles from './cmsPage.module.scss';
-import CmsSidebarContent from './cmsSidebarContent/CmsSidebarContent';
 import Container from '../../domain/app/layout/Container';
 import { PageFieldsFragment } from '../../generated/graphql-cms';
+import styles from './cmsPage.module.scss';
+import CmsSidebarContent from './cmsSidebarContent/CmsSidebarContent';
 
 const CmsPageContent: React.FC<{
   page?: PageFieldsFragment | null;

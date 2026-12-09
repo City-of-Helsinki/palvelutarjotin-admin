@@ -4,10 +4,10 @@ import { Footer as HDSFooter, Logo, logoFi, LogoSize, logoSv } from 'hds-react';
 import React, { FunctionComponent } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './footer.module.scss';
 import { FOOTER_MENU_NAME } from '../../../headless-cms/constants';
 import useLocale from '../../../hooks/useLocale';
 import { resetFocusId } from '../ScrollToTop';
+import styles from './footer.module.scss';
 
 type ValidMenuItem = {
   id: MenuItem['id'];

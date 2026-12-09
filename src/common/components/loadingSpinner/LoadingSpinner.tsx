@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import * as React from 'react';
 
-import styles from './loadingSpinner.module.scss';
 import IconLoadingSpinner from '../../../icons/IconLoadingSpinner';
+import styles from './loadingSpinner.module.scss';
 
 interface Props {
   hasPadding?: boolean;

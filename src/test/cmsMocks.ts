@@ -2,8 +2,8 @@ import { graphql, HttpResponse } from 'msw';
 
 import { MenuQuery } from '../generated/graphql-cms';
 import { fakePage } from '../utils/cmsMockDataUtils';
-import { server } from './msw/server';
 import { pageInfoMock } from '../utils/mockDataUtils';
+import { server } from './msw/server';
 
 const route1 = '/helsinki-liikkuu/';
 const route2 = '/helsinki-liikkuu/alisivu/';

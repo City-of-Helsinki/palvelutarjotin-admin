@@ -6,10 +6,10 @@ import classNames from 'classnames';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { getEditorConfig } from './constants';
-import styles from './textEditor.module.scss';
 import useLocale from '../../../hooks/useLocale';
 import InputWrapper, { InputWrapperProps } from '../inputWrapper/InputWrapper';
+import { getEditorConfig } from './constants';
+import styles from './textEditor.module.scss';
 
 export type TextEditorProps = {
   disabled?: boolean;

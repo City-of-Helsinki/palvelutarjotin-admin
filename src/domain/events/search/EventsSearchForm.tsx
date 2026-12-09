@@ -1,11 +1,11 @@
 import { Button, TextInput } from 'hds-react';
 import { useTranslation } from 'react-i18next';
 
-import PlaceSelector from './PlaceSelector';
 import useNavigate from '../../../hooks/useNavigate';
 import { ROUTES } from '../../app/routes/constants';
 import styles from '../eventsPage.module.scss';
 import { useEventsSearchFormContext } from '../hooks/useEventsSearchFormContext';
+import PlaceSelector from './PlaceSelector';
 
 export default function EventsSearchForm() {
   const { t } = useTranslation();

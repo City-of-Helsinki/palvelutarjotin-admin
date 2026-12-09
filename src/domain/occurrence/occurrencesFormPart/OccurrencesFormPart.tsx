@@ -12,6 +12,7 @@ import PlaceSelectorField from '../../../common/components/form/fields/PlaceSele
 import TextInputField from '../../../common/components/form/fields/TextInputField';
 import TimeInputField from '../../../common/components/form/fields/TimeInputField';
 import ConfirmationModal from '../../../common/components/modal/ConfirmationModal';
+import { useNotificationsContext } from '../../../common/components/notificationsContext/hooks/useNotificationsContext';
 import {
   EventQuery,
   OccurrenceFieldsFragment,
@@ -42,7 +43,6 @@ import {
   getOrderedLanguageOptions,
 } from './utils';
 import getValidationSchema from './ValidationSchema';
-import { useNotificationsContext } from '../../../common/components/notificationsContext/hooks/useNotificationsContext';
 
 export const occurrencesFormTestId = 'occurrences-form';
 export const occurrencesTableTestId = 'occurrences-table';

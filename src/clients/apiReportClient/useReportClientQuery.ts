@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 
-import apiReportClient, { ROUTES } from './apiReportClient';
 import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
+import apiReportClient, { ROUTES } from './apiReportClient';
 
 /**
  * A browser hack to download a file instead of just a byte string.

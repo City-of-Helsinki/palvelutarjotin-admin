@@ -17,10 +17,12 @@ import {
 import useNavigate from '../../hooks/useNavigate';
 import { Language } from '../../types';
 import { isTestEnv } from '../../utils/envUtils';
+import { clearApolloCache } from '../app/apollo/apolloClient';
 import Container from '../app/layout/Container';
 import PageWrapper from '../app/layout/PageWrapper';
 import { ROUTES } from '../app/routes/constants';
 import ActiveOrganisationInfo from '../organisation/activeOrganisationInfo/ActiveOrganisationInfo';
+import useOrganisationContext from '../organisation/contextProviders/useOrganisationContext';
 import { getPersons } from '../organisation/oranisationUtils';
 import EventForm, { createEventInitialValues } from './eventForm/EventForm';
 import { useUpdateImageRequest } from './eventForm/useEventFormSubmitRequests';
@@ -31,8 +33,6 @@ import {
   getEventPayload,
   omitUnselectedLanguagesFromValues,
 } from './utils';
-import { clearApolloCache } from '../app/apollo/apolloClient';
-import useOrganisationContext from '../organisation/contextProviders/useOrganisationContext';
 
 const CreateEventPage: React.FC = () => {
   const { id: eventIdToCopy } = useParams<{ id: string }>();

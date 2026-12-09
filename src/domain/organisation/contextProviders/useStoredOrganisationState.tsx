@@ -2,10 +2,10 @@ import { useOidcClient } from 'hds-react';
 import React from 'react';
 import { useNavigate } from 'react-router';
 
-import { OrganisationContextType } from './OrganisationContext';
-import OrganisationStoragePersistor from './OrganisationStoragePersistor';
 import { useMyProfileQuery } from '../../../generated/graphql';
 import { getSelectedOrganisation } from '../../myProfile/utils';
+import { OrganisationContextType } from './OrganisationContext';
+import OrganisationStoragePersistor from './OrganisationStoragePersistor';
 
 /**
  * Fetches the user's profile data, specifically their organisations, when the user is authenticated.

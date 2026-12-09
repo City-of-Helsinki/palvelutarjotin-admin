@@ -7,10 +7,6 @@ import {
 import type { TFunction } from 'i18next';
 import omit from 'lodash/omit';
 
-import {
-  EVENT_PLACEHOLDER_IMAGES,
-  VIRTUAL_EVENT_LOCATION_ID,
-} from './constants';
 import { LINKEDEVENTS_CONTENT_TYPE, SUPPORT_LANGUAGES } from '../../constants';
 import {
   EventFieldsFragment,
@@ -30,6 +26,10 @@ import {
 import { getLocalisedObject } from '../../utils/translateUtils';
 import { PUBLICATION_STATUS } from '../events/constants';
 import { getEnrolmentType, isMultidayOccurrence } from '../occurrence/utils';
+import {
+  EVENT_PLACEHOLDER_IMAGES,
+  VIRTUAL_EVENT_LOCATION_ID,
+} from './constants';
 import { createEventInitialValues } from './eventForm/EventForm';
 import { CreateEventFormFields } from './types';
 

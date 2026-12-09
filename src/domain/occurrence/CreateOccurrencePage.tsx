@@ -15,19 +15,6 @@ import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
 import * as Yup from 'yup';
 
-import { defaultInitialValues, EnrolmentType } from './constants';
-import EnrolmentInfoFormPart from './enrolmentInfoFormPart/EnrolmentInfoFormPart';
-import LocationFormPart from './locationFormPart/LocationFormPart';
-import styles from './occurrencePage.module.scss';
-import { OccurrencesFormHandleContext } from './OccurrencesFormHandleContext';
-import OccurrencesFormPart from './occurrencesFormPart/OccurrencesFormPart';
-import {
-  LocationDescriptions,
-  OccurrenceSectionFormFields,
-  TimeAndLocationFormFields,
-} from './types';
-import { getEditEventPayload, useBaseEventQuery } from './utils';
-import ValidationSchema from './ValidationSchema';
 import BackButton from '../../common/components/backButton/BackButton';
 import EventSteps from '../../common/components/EventSteps/EventSteps';
 import FocusToFirstError from '../../common/components/form/FocusToFirstError';
@@ -68,6 +55,19 @@ import {
 import { useCreateOrUpdateVenueRequest } from '../event/eventForm/useEventFormSubmitRequests';
 import { isEditableEvent } from '../event/utils';
 import ActiveOrganisationInfo from '../organisation/activeOrganisationInfo/ActiveOrganisationInfo';
+import { defaultInitialValues, EnrolmentType } from './constants';
+import EnrolmentInfoFormPart from './enrolmentInfoFormPart/EnrolmentInfoFormPart';
+import LocationFormPart from './locationFormPart/LocationFormPart';
+import styles from './occurrencePage.module.scss';
+import { OccurrencesFormHandleContext } from './OccurrencesFormHandleContext';
+import OccurrencesFormPart from './occurrencesFormPart/OccurrencesFormPart';
+import {
+  LocationDescriptions,
+  OccurrenceSectionFormFields,
+  TimeAndLocationFormFields,
+} from './types';
+import { getEditEventPayload, useBaseEventQuery } from './utils';
+import ValidationSchema from './ValidationSchema';
 
 const OccurrencesFormPartWrapper: React.FC<{
   eventData: EventQuery;

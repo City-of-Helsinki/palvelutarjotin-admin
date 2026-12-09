@@ -3,12 +3,12 @@ import { defaultConfig as rhhcDefaultConfig } from '@city-of-helsinki/react-hels
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import useLocale from './useLocale';
 import AppConfig from '../domain/app/AppConfig';
 import { MAIN_CONTENT_ID } from '../domain/app/layout/PageLayout';
 import { getCmsPath } from '../domain/app/routes/utils';
 import { stripLocaleFromUri } from '../headless-cms/utils';
 import getLanguageCode from '../utils/getLanguageCode';
+import useLocale from './useLocale';
 
 const getIsHrefExternal = (href: string) =>
   !href?.startsWith('/') &&

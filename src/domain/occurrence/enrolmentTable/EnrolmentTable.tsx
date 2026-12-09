@@ -3,12 +3,6 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import ActionsDropdown from './actionsDropdown/ActionsDropdown';
-import AdditionalInfo from './additionalInfo/AdditionalInfo';
-import EnrolmentExpandToggleCell from './EnrolmentExpandToggleCell';
-import EnrolmentGroupSizeCell from './EnrolmentGroupSizeCell';
-import EnrolmentStatusCell from './EnrolmentStatusCell';
-import styles from './enrolmentTable.module.scss';
 import Table from '../../../common/components/table/Table';
 import {
   EnrolmentFieldsFragment,
@@ -18,6 +12,12 @@ import useNavigate from '../../../hooks/useNavigate';
 import { formatLocalizedDate } from '../../../utils/time/format';
 import { ROUTES } from '../../app/routes/constants';
 import { getNumberOfParticipants } from '../../enrolment/utils';
+import ActionsDropdown from './actionsDropdown/ActionsDropdown';
+import AdditionalInfo from './additionalInfo/AdditionalInfo';
+import EnrolmentExpandToggleCell from './EnrolmentExpandToggleCell';
+import EnrolmentGroupSizeCell from './EnrolmentGroupSizeCell';
+import EnrolmentStatusCell from './EnrolmentStatusCell';
+import styles from './enrolmentTable.module.scss';
 
 interface Props {
   enrolments: EnrolmentFieldsFragment[];

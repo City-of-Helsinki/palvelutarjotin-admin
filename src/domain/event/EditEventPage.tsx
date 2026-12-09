@@ -16,6 +16,7 @@ import useNavigate from '../../hooks/useNavigate';
 import { useSearchParams } from '../../hooks/useQuery';
 import { Language } from '../../types';
 import { isTestEnv } from '../../utils/envUtils';
+import { invalidateEventCache } from '../app/apollo/apolloClient';
 import Container from '../app/layout/Container';
 import PageWrapper from '../app/layout/PageWrapper';
 import { ROUTES } from '../app/routes/constants';
@@ -32,7 +33,6 @@ import {
   getEventFormValues,
   omitUnselectedLanguagesFromValues,
 } from './utils';
-import { invalidateEventCache } from '../app/apollo/apolloClient';
 
 export enum EDIT_EVENT_QUERY_PARAMS {
   NAVIGATED_FROM = 'navigatedFrom',

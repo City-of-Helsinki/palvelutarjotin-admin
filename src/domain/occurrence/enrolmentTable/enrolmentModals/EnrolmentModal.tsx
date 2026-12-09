@@ -12,9 +12,9 @@ import {
 import React, { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import BaseDialogModal from '../../../../common/components/modal/BaseDialogModal';
 import EnrolleesList from './EnrolleesList';
 import styles from './enrolmentModals.module.scss';
-import BaseDialogModal from '../../../../common/components/modal/BaseDialogModal';
 
 export type EnrolleeProps = {
   personName?: string;
