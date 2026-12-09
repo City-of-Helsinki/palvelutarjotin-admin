@@ -12,15 +12,15 @@ import { NotificationProps } from 'hds-react';
 import isEqual from 'lodash/isEqual';
 import { useRef } from 'react';
 
+import { getKultusAdminApiTokenFromStorage } from '../../auth/kultusAdminApiUtils';
+import AppConfig from '../AppConfig';
+import i18n from '../i18n/i18nInit';
 import { createApolloCache } from './cache';
 import {
   getGraphQLSentryTags,
   registerUnloadTracking,
   reportNetworkError,
 } from './errorReporting';
-import { getKultusAdminApiTokenFromStorage } from '../../auth/kultusAdminApiUtils';
-import AppConfig from '../AppConfig';
-import i18n from '../i18n/i18nInit';
 
 let apolloClient: ApolloClient<NormalizedCacheObject> | undefined;
 const defaultNotify = () => {};

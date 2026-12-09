@@ -4,8 +4,8 @@ import { Helmet } from 'react-helmet';
 import { useTranslation } from 'react-i18next';
 import { useLocation } from 'react-router';
 
-import styles from './pageWrapper.module.scss';
 import useLocale from '../../../hooks/useLocale';
+import styles from './pageWrapper.module.scss';
 
 interface Props {
   className?: string;

@@ -1,6 +1,5 @@
 import * as React from 'react';
 
-import KeywordText from './KeywordText';
 import AutoSuggest, {
   AutoSuggestOption,
 } from '../../common/components/autoSuggest/AutoSuggest';
@@ -20,6 +19,7 @@ import useLocale from '../../hooks/useLocale';
 import { Language } from '../../types';
 import getLocalizedString from '../../utils/getLocalizedString';
 import { initializeApolloClient } from '../app/apollo/apolloClient';
+import KeywordText from './KeywordText';
 
 interface Props {
   className?: string;

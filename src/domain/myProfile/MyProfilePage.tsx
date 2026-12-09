@@ -2,8 +2,8 @@ import { Notification } from 'hds-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './myProfile.module.scss';
 import LoadingSpinner from '../../common/components/loadingSpinner/LoadingSpinner';
+import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
 import {
   useMyProfileQuery,
   useUpdateMyProfileMutation,
@@ -14,11 +14,11 @@ import HeroBackground from '../app/heroBackground/HeroBackground';
 import Container from '../app/layout/Container';
 import PageWrapper from '../app/layout/PageWrapper';
 import ErrorPage from '../errorPage/ErrorPage';
+import styles from './myProfile.module.scss';
 import MyProfileForm, {
   MyProfileEditFormFields,
 } from './myProfileForm/MyProfileForm';
 import { getMyProfileEditPayload } from './utils';
-import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
 
 const MyProfilePage: React.FC = () => {
   const { t } = useTranslation();

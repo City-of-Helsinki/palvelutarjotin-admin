@@ -1,8 +1,8 @@
 import { FormikContextType, useFormikContext } from 'formik';
 import * as React from 'react';
 
-import { OccurrenceSectionFormFields } from './types';
 import type { EmptyObject } from '../../types';
+import { OccurrenceSectionFormFields } from './types';
 
 /*
  * This react context is used to get access to formik functions for a form

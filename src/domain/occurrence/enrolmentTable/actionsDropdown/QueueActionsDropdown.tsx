@@ -2,7 +2,6 @@ import { IconCheck, IconCrossCircle } from 'hds-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './actionsDropdown.module.scss';
 // eslint-disable-next-line max-len
 import { useNotificationsContext } from '../../../../common/components/notificationsContext/hooks/useNotificationsContext';
 import TableDropdown, {
@@ -15,6 +14,7 @@ import {
 } from '../../../../generated/graphql';
 import DeleteEnrolmentModal from '../enrolmentModals/DeleteEnrolmentModal';
 import PickQueueEnrolmentModal from '../enrolmentModals/PickQueueEnrolmentModal';
+import styles from './actionsDropdown.module.scss';
 
 export interface Props {
   row: EventQueueEnrolmentFieldsFragment;

@@ -3,7 +3,6 @@ import { Button, RadioButton } from 'hds-react';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './eventPublish.module.scss';
 import ConfirmationModal from '../../../common/components/modal/ConfirmationModal';
 import { useNotificationsContext } from '../../../common/components/notificationsContext/hooks/useNotificationsContext';
 import {
@@ -13,6 +12,7 @@ import {
 import { PUBLICATION_STATUS } from '../../events/constants';
 import { getEventPublishedTime } from '../../occurrences/utils';
 import { getPublishEventPayload } from '../utils';
+import styles from './eventPublish.module.scss';
 
 interface Props {
   event: EventFieldsFragment;

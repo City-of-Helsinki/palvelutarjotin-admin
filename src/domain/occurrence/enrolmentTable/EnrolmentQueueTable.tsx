@@ -2,15 +2,15 @@ import { ColumnDef } from '@tanstack/react-table';
 import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import Table from '../../../common/components/table/Table';
+import { EventQueueEnrolmentFieldsFragment } from '../../../generated/graphql';
+import { formatLocalizedDate } from '../../../utils/time/format';
 import QueueActionsDropdown from './actionsDropdown/QueueActionsDropdown';
 import AdditionalInfo from './additionalInfo/AdditionalInfo';
 import EnrolmentExpandToggleCell from './EnrolmentExpandToggleCell';
 import EnrolmentGroupSizeCell from './EnrolmentGroupSizeCell';
 import EnrolmentStatusCell from './EnrolmentStatusCell';
 import styles from './enrolmentTable.module.scss';
-import Table from '../../../common/components/table/Table';
-import { EventQueueEnrolmentFieldsFragment } from '../../../generated/graphql';
-import { formatLocalizedDate } from '../../../utils/time/format';
 
 interface Props {
   enrolments: EventQueueEnrolmentFieldsFragment[];

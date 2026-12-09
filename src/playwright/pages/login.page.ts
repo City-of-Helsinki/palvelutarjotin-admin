@@ -1,8 +1,8 @@
 import type { Page } from '@playwright/test';
 
-import { BasePage } from './base.page';
 import type { Language } from '../../types';
 import type { Translations } from '../types';
+import { BasePage } from './base.page';
 
 type AllowedLoginPagePaths = '/' | `/${Language}`;
 

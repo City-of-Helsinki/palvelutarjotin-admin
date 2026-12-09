@@ -12,17 +12,17 @@ import isEqual from 'lodash/isEqual';
 import { useRef } from 'react';
 
 import {
-  createCMSApolloCache,
-  isConfiguredQueryPolicy,
-  queryPolicies,
-} from './cache';
-import {
   getGraphQLSentryTags,
   registerUnloadTracking,
   reportNetworkError,
 } from '../../domain/app/apollo/errorReporting';
 import AppConfig from '../../domain/app/AppConfig';
 import { rewriteInternalURLs } from '../utils';
+import {
+  createCMSApolloCache,
+  isConfiguredQueryPolicy,
+  queryPolicies,
+} from './cache';
 import {
   LogLevel as PersistorLogLevel,
   TimedApolloCachePersistor,

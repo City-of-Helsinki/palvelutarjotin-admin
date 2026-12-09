@@ -4,7 +4,6 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 
-import styles from './cmsPageSearch.module.scss';
 import LoadingSpinner from '../../../common/components/loadingSpinner/LoadingSpinner';
 import Container from '../../../domain/app/layout/Container';
 import { getCmsPath } from '../../../domain/app/routes/utils';
@@ -17,6 +16,7 @@ import {
 import useDebounce from '../../../hooks/useDebounce';
 import useLocale from '../../../hooks/useLocale';
 import { useCMSApolloClient } from '../../apollo/apolloClient';
+import styles from './cmsPageSearch.module.scss';
 
 const BLOCK_SIZE = 10;
 const SEARCH_DEBOUNCE_TIME = 500;

@@ -22,7 +22,6 @@ import * as React from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useMatch } from 'react-router';
 
-import styles from './header.module.scss';
 import {
   OrganisationNodeFieldsFragment,
   useMyProfileQuery,
@@ -39,6 +38,7 @@ import useOrganisationContext from '../../organisation/contextProviders/useOrgan
 import AppConfig from '../AppConfig';
 import { ROUTES } from '../routes/constants';
 import { getCmsPath } from '../routes/utils';
+import styles from './header.module.scss';
 
 const UserNavigation: React.FC<{
   organisations: OrganisationNodeFieldsFragment[];

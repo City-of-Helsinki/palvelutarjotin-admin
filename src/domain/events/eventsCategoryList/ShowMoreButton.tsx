@@ -1,8 +1,8 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
-import styles from './eventsCategoryList.module.scss';
 import LoadingSpinner from '../../../common/components/loadingSpinner/LoadingSpinner';
+import styles from './eventsCategoryList.module.scss';
 
 export type ShowMoreButtonProps = {
   loading: boolean;

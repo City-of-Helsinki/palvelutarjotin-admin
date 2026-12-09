@@ -1,9 +1,9 @@
 import React, { ReactElement } from 'react';
 
-import styles from './activeOrganisationInfo.module.scss';
 import { useMyProfileQuery } from '../../../generated/graphql';
 import { getSelectedOrganisation } from '../../myProfile/utils';
 import useOrganisationContext from '../contextProviders/useOrganisationContext';
+import styles from './activeOrganisationInfo.module.scss';
 
 interface Props {
   as?: 'h1' | 'div';

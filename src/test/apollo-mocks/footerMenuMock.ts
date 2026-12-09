@@ -1,8 +1,8 @@
 import { MockedResponse } from '@apollo/client/testing';
 import { MenuDocument } from '@city-of-helsinki/react-helsinki-headless-cms/apollo';
 
-import type { MenuQueryResponse } from './types';
 import { FOOTER_MENU_NAME } from '../../headless-cms/constants';
+import type { MenuQueryResponse } from './types';
 
 /**
  * This is a mock of the response from the footer menu query.

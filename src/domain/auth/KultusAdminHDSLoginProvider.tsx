@@ -2,11 +2,11 @@ import { LoginProvider, SessionEndedHandler } from 'hds-react';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 
+import AppConfig from '../app/AppConfig';
 import {
   keycloakPoviderProperties,
   tunnistamoPoviderProperties,
 } from './constants';
-import AppConfig from '../app/AppConfig';
 
 type KultusAdminHDSLoginProviderProps = { children: React.ReactNode };
 

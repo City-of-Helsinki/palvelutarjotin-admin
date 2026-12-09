@@ -1,9 +1,9 @@
 import type { Locator, Page } from '@playwright/test';
 
+import { Language } from '../../types';
 import { expect } from '../testWithFixtures';
 import type { Translations } from '../types';
 import { BasePage } from './base.page';
-import { Language } from '../../types';
 
 // Translations used by authenticated pages
 const TRANS = {
