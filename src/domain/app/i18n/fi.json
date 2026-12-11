@@ -530,7 +530,13 @@
     "titleEventSummaryHelper": "Klikkaa koko tapahtuman esikatseluun",
     "buttonEditBasicInfo": "Muokkaa perustietoja",
     "buttonEditOccurrences": "Muokkaa tapahtuma-aikoja",
-    "buttonExportEnrolments": "Lataa ilmoittautumiset (CSV)"
+    "buttonExportEnrolments": "Lataa ilmoittautumiset (CSV)",
+    "exportEnrolmentsModal": {
+      "title": "Henkilötietojen käsittely",
+      "personalDataNotice": "Ladattava CSV-tiedosto sisältää ilmoittautuneiden henkilötietoja, kuten opettajien nimi- ja yhteystietoja.",
+      "gdprGuidance": "Käsittele ja säilytä tiedostoa tietoturvallisesti tietosuojamääräysten (GDPR) mukaisesti ja poista se, kun tietoja ei enää tarvita.",
+      "buttonConfirm": "Lataa tiedosto"
+    }
   },
   "eventEnrolmentsReport": {
     "downloadError": "Virhe ladattaessa CSV-tiedostoa."

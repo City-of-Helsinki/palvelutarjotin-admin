@@ -531,7 +531,13 @@
     "titleEventSummaryHelper": "Klicka för förhandsgranskning av evenemanget",
     "buttonEditBasicInfo": "Redigera information",
     "buttonEditOccurrences": "Redigera evenemangstider",
-    "buttonExportEnrolments": "Ladda ner anmälda (CSV)"
+    "buttonExportEnrolments": "Ladda ner anmälda (CSV)",
+    "exportEnrolmentsModal": {
+      "title": "Behandling av personuppgifter",
+      "personalDataNotice": "CSV-filen innehåller personuppgifter om anmälda, såsom lärares namn och kontaktuppgifter.",
+      "gdprGuidance": "Hantera och förvara filen säkert i enlighet med dataskyddsbestämmelserna (GDPR) och radera den när uppgifterna inte längre behövs.",
+      "buttonConfirm": "Ladda ner fil"
+    }
   },
   "eventEnrolmentsReport": {
     "downloadError": "Ett fel uppstod när filen laddades."
