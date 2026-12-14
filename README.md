@@ -197,7 +197,7 @@ This project is built using the following key frameworks and libraries:
 ### Getting started
 
 1. Clone this repository
-2. If you're new to multiple `.env*` files, read Vite's [Env variables](hhttps://vite.dev/guide/env-and-mode#env-files)
+2. If you're new to multiple `.env*` files, read Vite's [Env variables](https://vite.dev/guide/env-and-mode#env-files)
 3. If you're new to multiple Docker compose files, read Docker's [Merge Compose Files](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/)
 4. Follow the instructions below for your preferred way of running this app:
    - [Running using local Node.js](#running-using-local-nodejs) **or**
@@ -277,7 +277,7 @@ Using the following instructions you should be able to:
 
     Optionally, if you set up a local API, remember to set up also a local LinkedEvents. You can find the instructions for that from Kultus API documentation https://github.com/City-of-Helsinki/palvelutarjotin. To find out why's that important, see [the data model instructions](#about-kultus-data-models-and-relations-to-linkedevents).
     
-    > NOTE: You can read how Vite uses multiple env-files from [Vite's env variables -doc](hhttps://vite.dev/guide/env-and-mode#env-files).
+    > NOTE: You can read how Vite uses multiple env-files from [Vite's env variables -doc](https://vite.dev/guide/env-and-mode#env-files).
     
     There are also some example configurations provided in the repo. Copy the [.env.development.local.example](./.env.development.local.example) file to ./.env.development.local:
     ```shell
@@ -379,12 +379,12 @@ This project uses [Husky](https://typicode.github.io/husky/#/) to manage Git hoo
 The pre-commit hook is configured to run the following commands:
 
 ```sh
-pnpm doctoc .
+pnpm doctoc . -u
 pnpm lint-staged --relative
 ```
 
-- `pnpm doctoc .`: This command updates the table of contents in your markdown files.
-- `pnpm lint-staged --relative`: This command runs linting on staged files to ensure they meet the project's coding standards. The lint-staged configuration can be found from [lint-staged.config.js](./lint-staged.config.js).
+- `pnpm doctoc . -u`: This command updates the table of contents in your markdown files.
+- `pnpm lint-staged --relative`: This command runs linting on staged files to ensure they meet the project's coding standards. The lint-staged configuration can be found from [package.json](./package.json).
   - Using `--relative` flag to reduce command line length,
     as the combined length of all the absolute paths for a large commit can get quite long
 
@@ -416,7 +416,7 @@ You will also see any lint errors in the console.
 #### `pnpm test:watch`
 
 Runs the tests and watches for changes in interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more
+See the [Vitest documentation](https://vitest.dev/guide/) for more
 information.
 
 #### `pnpm test:changed`
@@ -447,7 +447,7 @@ It correctly bundles React in production mode and optimizes the build for the be
 The build is minified and the filenames include the hashes.<br />
 Your app is ready to be deployed!
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+See the [Vite static deploy guide](https://vite.dev/guide/static-deploy) for more information.
 
 #### `pnpm codegen`
 
@@ -489,13 +489,13 @@ The architecture of the React Helsinki Headless CMS is modular and designed for 
 
 ## Releases, changelogs and deployments
 
-The used environments are listed in [Service environments](#service-environments).
+The used environments are listed in [Environments](#environments).
 
 The application uses automatic semantic versions and is released using [Release Please](https://github.com/googleapis/release-please).
 
 > Release Please is a GitHub Action that automates releases for you. It will create a GitHub release and a GitHub Pull Request with a changelog based on conventional commits.
 
-Each time you merge a "normal" pull request, the release-please-action will create or update a "Release PR" with the changelog and the version bump related to the changes (they're named like `release-please--branches--master--components--palvelutarjotin-admin`).
+Each time you merge a "normal" pull request, the release-please-action will create or update a "Release PR" with the changelog and the version bump related to the changes (they're named like `release-please--branches--main--components--palvelutarjotin-admin`).
 
 To create a new release for an app, this release PR is merged, which creates a new release with release notes and a new tag. This tag will be picked by Azure pipeline and trigger a new deployment to staging. From there, the release needs to be manually released to production.
 
@@ -543,7 +543,7 @@ Sometimes there might be a merge conflict in release PR - this should resolve it
 
 1. Open [release-please github action](https://github.com/City-of-Helsinki/palvelutarjotin-admin/actions/workflows/release-please.yml)
 2. Click **Run workflow**
-3. Check Branch is **master**
+3. Check Branch is **main**
 4. Leave label field empty. New label is not needed to fix merge issues
 5. Click **Run workflow** -button
 
@@ -553,7 +553,7 @@ There's also a CLI for debugging and manually running releases available for rel
 
 When a Release-Please pull request is merged and a version tag is created (or a proper tag name for a commit is manually created), this tag will be picked by Azure pipeline, which then triggers a new deployment to staging. From there, the deployment needs to be manually approved to allow it to proceed to the production environment.
 
-The tag name is defined in the [azure-pipelines-release.yml](./azure-pipelines-release.yml).
+The tag name is defined in the [kultus-admin-ui-release.yml](./pipelines/kultus-admin-ui-release.yml).
 
 ## License
 
