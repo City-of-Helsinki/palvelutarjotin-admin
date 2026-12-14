@@ -524,7 +524,13 @@
     "titleEventSummaryHelper": "Click to go to event preview",
     "buttonEditBasicInfo": "Edit basic info",
     "buttonEditOccurrences": "Edit occurrences",
-    "buttonExportEnrolments": "Download enrolments (CSV)"
+    "buttonExportEnrolments": "Download enrolments (CSV)",
+    "exportEnrolmentsModal": {
+      "title": "Handling of personal data",
+      "personalDataNotice": "The CSV file contains personal data of enrollees, such as teachers' names and contact information.",
+      "gdprGuidance": "Handle and store the file securely in accordance with GDPR and delete it once the information is no longer needed.",
+      "buttonConfirm": "Download file"
+    }
   },
   "eventEnrolmentsReport": {
     "downloadError": "Error while downloading the CSV file."

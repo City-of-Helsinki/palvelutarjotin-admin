@@ -8,11 +8,15 @@ import {
   within,
 } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
+import { AxiosHeaders, AxiosResponse } from 'axios';
 import * as ICS from 'ics';
 import * as React from 'react';
 import { Route, Routes } from 'react-router';
 import { vi, Mock } from 'vitest';
 
+import apiReportClient, {
+  ROUTES as API_REPORT_ROUTES,
+} from '../../../clients/apiReportClient/apiReportClient';
 import {
   CancelOccurrenceDocument,
   Event,
@@ -446,6 +450,86 @@ it('changes edit occurrences button when event has been published', async () => 
       name: /lataa ilmoittautumiset \(csv\)/i,
     })
   ).toBeInTheDocument();
+});
+
+it('shows GDPR confirmation modal before downloading enrolments CSV', async () => {
+  const mockCsvResponse: AxiosResponse<Blob> = {
+    data: new Blob(['id,name\n1,Test'], { type: 'text/csv' }),
+    status: 200,
+    statusText: 'OK',
+    headers: {},
+    config: { headers: new AxiosHeaders() },
+  };
+  const getSpy = vi
+    .spyOn(apiReportClient, 'get')
+    .mockResolvedValue(mockCsvResponse);
+  const anchorClickSpy = vi
+    .spyOn(HTMLAnchorElement.prototype, 'click')
+    .mockImplementation(() => {});
+  const originalCreateObjectURL = window.URL.createObjectURL;
+  window.URL.createObjectURL = vi.fn(() => 'blob:enrolments');
+
+  try {
+    renderWithRoute(<EventSummaryPage />, {
+      mocks: getMocks(),
+      path: ROUTES.EVENT_SUMMARY,
+      routes: [`/events/${eventId2}/summary`],
+    });
+
+    const downloadButton = await screen.findByRole('button', {
+      name: /lataa ilmoittautumiset \(csv\)/i,
+    });
+    await userEvent.click(downloadButton);
+
+    const dialog = within(await screen.findByRole('dialog'));
+    expect(
+      await dialog.findByText('Henkilötietojen käsittely')
+    ).toBeInTheDocument();
+    expect(
+      await dialog.findByText(
+        /Ladattava CSV-tiedosto sisältää ilmoittautuneiden henkilötietoja/i
+      )
+    ).toBeInTheDocument();
+    expect(
+      await dialog.findByText(
+        /Käsittele ja säilytä tiedostoa tietoturvallisesti tietosuojamääräysten \(GDPR\) mukaisesti/i
+      )
+    ).toBeInTheDocument();
+    expect(getSpy).not.toHaveBeenCalled();
+
+    // Cancelling closes the modal without downloading
+    await userEvent.click(
+      await dialog.findByRole('button', { name: 'Peruuta' })
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    );
+    expect(getSpy).not.toHaveBeenCalled();
+
+    // Confirming closes the modal and triggers the CSV download
+    await userEvent.click(downloadButton);
+    const reopenedDialog = within(await screen.findByRole('dialog'));
+    await userEvent.click(
+      await reopenedDialog.findByRole('button', { name: 'Lataa tiedosto' })
+    );
+
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    );
+    await waitFor(() =>
+      expect(getSpy).toHaveBeenCalledWith(
+        `${API_REPORT_ROUTES.EVENTS_ENROLMENTS}?ids=${eventMock2.pEvent.id}`,
+        expect.objectContaining({
+          responseType: 'blob',
+        })
+      )
+    );
+    await waitFor(() => expect(anchorClickSpy).toHaveBeenCalledTimes(1));
+  } finally {
+    getSpy.mockRestore();
+    anchorClickSpy.mockRestore();
+    window.URL.createObjectURL = originalCreateObjectURL;
+  }
 });
 
 it('does not show enrolments download button when enrolments are not done internally', async () => {
