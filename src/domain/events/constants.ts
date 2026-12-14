@@ -1,5 +1,9 @@
 export const PAGE_SIZE = 5;
 
+export const PAST_EVENTS_START_YEAR = 2020;
+
+export const PAST_EVENTS_YEAR_PARAM = 'pastEventsYear';
+
 export enum EVENT_SORT_KEYS {
   DURATION = 'duration',
   DURATION_DESC = '-duration',

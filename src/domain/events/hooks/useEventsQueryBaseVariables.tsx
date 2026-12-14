@@ -1,6 +1,6 @@
 import { EventsQueryVariables } from '../../../generated/graphql';
 import { EVENT_SORT_KEYS, PAGE_SIZE } from '../constants';
-import { PlaceOption } from '../types';
+import { SelectOption } from '../types';
 import { useEventsSearchFormContext } from './useEventsSearchFormContext';
 
 /**
@@ -14,7 +14,7 @@ export default function useEventsQueryBaseVariables(): EventsQueryVariables {
     publisher: selectedOrganisation?.publisherId,
     sort: EVENT_SORT_KEYS.START_TIME,
     text: searchValue,
-    location: placesValue.map((p: PlaceOption) => p.value).join(','),
+    location: placesValue.map((p: SelectOption) => p.value).join(','),
     showAll: true,
   };
 }
