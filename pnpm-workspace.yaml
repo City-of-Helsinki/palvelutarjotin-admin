@@ -1,9 +1,5 @@
-# Minimum age for new packages before they can be used (in minutes) – 10080 min = 1 week
-minimumReleaseAge: 10080
-minimumReleaseAgeExclude:
-  - array-includes@3.2.0
-  - nanoid@3.3.19
-  - obug@2.2.1
+# Minimum age for new packages before they can be used (in minutes) – 5760 min = 4 days
+minimumReleaseAge: 5760
 
 # Hoist all dependencies to the root of node_modules because some packages
 # (e.g. the draft-js ecosystem) do not work correctly with pnpm's default isolation strategy
@@ -12,13 +8,13 @@ shamefullyHoist: true
 # Package version overrides to fix vulnerabilities and ensure compatibility
 overrides:
   # Keep @testing-library/dom aligned for user-event compatibility.
-  '@testing-library/dom': ^10.4.0
+  "@testing-library/dom": ^10.4.0
   # Security pin for vulnerable transitive @tootallnate/once.
-  '@tootallnate/once': '>=3.0.1'
+  "@tootallnate/once": ">=3.0.1"
   # Keep typings for legacy cookie <v1 consumers.
-  '@types/cookie': ^0.6.0
+  "@types/cookie": ^0.6.0
   # Keep Immutable v3 for packages that are not compatible with the v4 API.
-  '@ardatan/relay-compiler>immutable': 3.8.4
+  "@ardatan/relay-compiler>immutable": 3.8.4
   immutable@~3.7.6: 3.8.4
   # Lift immutable ^5.0.2 to patched ^5.1.8.
   immutable@^5.0.2: ^5.1.8
@@ -26,11 +22,11 @@ overrides:
   jest-util>picomatch: 2.3.2
   micromatch>picomatch: 2.3.2
   # Keep @types/react on v18 while app uses React 18.
-  '@types/react': ^18.3.20
+  "@types/react": ^18.3.20
   # Avoid eslint breakage from old transitive globals.
   globals: ^16.0.0
   # Security pin from dependabot #136.
-  'hds-react>@babel/runtime': ^7.27.0
+  "hds-react>@babel/runtime": ^7.27.0
   # Security/compat pin from dependabot #125.
   hds-react>cookie: ^0.7.2
   # Pin minimatch to a version with glob and escaping security fixes.
@@ -40,36 +36,32 @@ overrides:
   # Force patched underscore for doctoc dependency chain.
   doctoc>underscore: ^1.13.8
   # Security pin for vulnerable tmp in codegen toolchain.
-  tmp: '>=0.2.4'
+  tmp: ">=0.2.4"
   # Security pins for vulnerable transitive dependencies.
-  brace-expansion: '>=5.0.12'
-  browserslist: '>=4.28.7'
+  brace-expansion: ">=5.0.12"
+  browserslist: ">=4.28.7"
   cross-spawn: ^7.1.1
   dompurify: ^3.5.0
-  fast-uri: '>=4.2.3'
-  ics>nanoid: '>=3.3.18'
-  js-yaml: '>=4.3.1'
-  linkify-it: '>=5.0.2'
-  postcss: '>=8.5.23'
-  shell-quote: '>=1.11.0'
-  undici: '>=8.12.2'
+  # eslint-plugin-jsx-a11y works with ESLint 10 despite its peer range.
+  "eslint-plugin-jsx-a11y>eslint:peer": "^3 || ^4 || ^5 || ^6 || ^7 || ^8 || ^9 || ^10"
+  fast-uri: ">=4.2.3"
+  ics>nanoid: ">=3.3.18"
+  js-yaml: ">=4.3.1"
+  linkify-it: ">=5.0.2"
+  postcss: ">=8.5.23"
+  shell-quote: ">=1.11.0"
+  undici: ">=8.12.2"
   ws: ^8.23.0
-  '@fastify/busboy': '>=3.2.2'
-  source-map-js: '>=1.2.2'
-  '@graphql-tools/executor-legacy-ws': '>=1.1.36'
-  '@graphql-tools/utils': '>=12.0.2'
-  zod: '>=4.6.6'
+  "@fastify/busboy": ">=3.2.2"
+  source-map-js: ">=1.2.2"
+  "@graphql-tools/executor-legacy-ws": ">=1.1.36"
+  "@graphql-tools/utils": ">=12.0.2"
+  zod: ">=4.6.6"
 
-# Allow plugins that lag on peer ranges to load under ESLint 10.
-# eslint-plugin-jsx-a11y still declares peer max ^9 but works with v10 in practice.
-peerDependencyRules:
-  allowedVersions:
-    eslint: '10'
-
-# pnpm 11 requires explicit opt-in for packages that run install scripts.
+# pnpm requires explicit opt-in for packages that run install scripts.
 allowBuilds:
-  '@parcel/watcher': true
-  '@swc/core': true
+  "@parcel/watcher": true
+  "@swc/core": true
   core-js: true
   esbuild: true
   msw: true
