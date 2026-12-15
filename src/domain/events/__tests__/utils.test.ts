@@ -2,6 +2,7 @@ import {
   getPastEventsDateRange,
   getPastEventsYearOptions,
   parsePastEventsYearParam,
+  parsePlacesParam,
 } from '../utils';
 
 describe('past events year helpers', () => {
@@ -51,5 +52,25 @@ describe('past events year helpers', () => {
         end: '2024-12-31',
       });
     });
+  });
+});
+
+describe('parsePlacesParam', () => {
+  it('returns an empty array for empty input', () => {
+    expect(parsePlacesParam([])).toEqual([]);
+    expect(parsePlacesParam(['', '  '])).toEqual([]);
+  });
+
+  it('handles repeated params, comma-separated values, whitespace, and duplicates', () => {
+    expect(parsePlacesParam(['place1'])).toEqual(['place1']);
+    expect(parsePlacesParam(['place1', 'place2'])).toEqual([
+      'place1',
+      'place2',
+    ]);
+    expect(parsePlacesParam(['place1, place2', 'place2, place3 '])).toEqual([
+      'place1',
+      'place2',
+      'place3',
+    ]);
   });
 });

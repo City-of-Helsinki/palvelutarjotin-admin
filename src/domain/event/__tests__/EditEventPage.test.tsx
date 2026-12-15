@@ -367,3 +367,29 @@ describe('Language selection', () => {
     }
   );
 });
+
+test('strips navigatedFrom when navigating back from EditEventPage', async () => {
+  const navigate = vi.fn();
+  vi.spyOn(Router, 'useNavigate').mockImplementation(() => navigate);
+
+  const { user } = renderComponent({
+    routes: [
+      `/fi${ROUTES.EDIT_EVENT.replace(':id', eventId)}?navigatedFrom=${
+        NAVIGATED_FROM.OCCURRENCES
+      }`,
+    ],
+  });
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  await user.click(await screen.findByRole('button', { name: 'Takaisin' }));
+
+  expect(navigate).toHaveBeenCalledWith(
+    {
+      pathname: '/fi',
+      search: '',
+    },
+    expect.anything()
+  );
+});
