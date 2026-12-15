@@ -105,3 +105,13 @@ export const getPastEventsDateRange = (
 
   return { start: `${year}-01-01`, end: `${year}-12-31` };
 };
+
+export const parsePlacesParam = (values: string[]): string[] =>
+  Array.from(
+    new Set(
+      values
+        .flatMap((value) => value.split(','))
+        .map((id) => id.trim())
+        .filter(Boolean)
+    )
+  );

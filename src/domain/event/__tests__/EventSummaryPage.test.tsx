@@ -685,3 +685,63 @@ it('can download ics file from actions dropdown', async () => {
     ]
   `);
 });
+
+it('navigates back to events listing with preserved search params when Leave button is clicked', async () => {
+  const publicEvent = getFakeEvent({
+    id: eventId1,
+    publicationStatus: PUBLICATION_STATUS.PUBLIC,
+  });
+  customRender(
+    <Routes>
+      <Route path="/fi" element={<></>} />
+      <Route
+        path={`/fi${ROUTES.EVENT_SUMMARY}`}
+        element={<EventSummaryPage />}
+      />
+    </Routes>,
+    {
+      mocks: getMocks({ event1: publicEvent }),
+      routes: [
+        `/fi/events/${eventId1}/summary?text=foo&places=p1&pastEventsYear=2022&returnPath=`,
+      ],
+    }
+  );
+
+  await waitFor(() => expect(screen.getAllByText(eventName)).toHaveLength(2));
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Poistu' }));
+
+  await waitFor(() => expect(window.location.pathname).toEqual('/fi'));
+  const params = new URLSearchParams(window.location.search);
+  expect(params.get('text')).toEqual('foo');
+  expect(params.getAll('places')).toEqual(['p1']);
+  expect(params.get('pastEventsYear')).toEqual('2022');
+  expect(params.has('returnPath')).toBe(false);
+});
+
+it('navigates to home without search params when Leave button is clicked without returnPath', async () => {
+  const publicEvent = getFakeEvent({
+    id: eventId1,
+    publicationStatus: PUBLICATION_STATUS.PUBLIC,
+  });
+  customRender(
+    <Routes>
+      <Route path="/fi" element={<></>} />
+      <Route
+        path={`/fi${ROUTES.EVENT_SUMMARY}`}
+        element={<EventSummaryPage />}
+      />
+    </Routes>,
+    {
+      mocks: getMocks({ event1: publicEvent }),
+      routes: [`/fi/events/${eventId1}/summary`],
+    }
+  );
+
+  await waitFor(() => expect(screen.getAllByText(eventName)).toHaveLength(2));
+
+  await userEvent.click(await screen.findByRole('button', { name: 'Poistu' }));
+
+  await waitFor(() => expect(window.location.pathname).toEqual('/fi'));
+  expect(window.location.search).toEqual('');
+});

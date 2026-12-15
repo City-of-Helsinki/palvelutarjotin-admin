@@ -9,8 +9,8 @@ import { SelectOption } from '../types';
 
 export type PlaceSelectorProps = {
   clearable?: boolean;
-  onChange: (selected: SelectOption[]) => void;
-  value: SelectOption[];
+  onChange: (selectedPlaceIds: string[]) => void;
+  value: string[];
 };
 
 function PlaceSelector({
@@ -22,18 +22,37 @@ function PlaceSelector({
   const locale = useLocale();
   const { places } = useProfilePlaces();
 
-  const placeOptions: SelectOption[] = places
-    ? places.map(
-        (place): SelectOption => ({
-          label: getLocalizedString(place.name, locale),
-          value: place.id ?? '',
-        })
-      )
-    : [];
+  const { placeOptions, selectedOptions } = React.useMemo(() => {
+    const profileOptions: SelectOption[] = places
+      ? places.map(
+          (place): SelectOption => ({
+            label: getLocalizedString(place.name, locale),
+            value: place.id ?? '',
+          })
+        )
+      : [];
+    const profileOptionById = new Map(
+      profileOptions.map((option) => [option.value, option])
+    );
+    const fallbackOptions: SelectOption[] = value
+      .filter((id) => !profileOptionById.has(id))
+      .map((id) => ({ label: id, value: id }));
+
+    return {
+      placeOptions: [...profileOptions, ...fallbackOptions],
+      selectedOptions: value.map(
+        (id) => profileOptionById.get(id) ?? { label: id, value: id }
+      ),
+    };
+  }, [places, locale, value]);
+
+  const handleChange = (selected: SelectOption[]) => {
+    onChange(selected.map((option) => option.value));
+  };
 
   return (
     <Select
-      value={value}
+      value={selectedOptions}
       multiSelect
       texts={{
         assistive: t('events.search.helperPlaces'),
@@ -46,7 +65,7 @@ function PlaceSelector({
         placeholder: t('events.search.placeholderPlaces'),
       }}
       clearable={clearable}
-      onChange={onChange}
+      onChange={handleChange}
       options={placeOptions}
     />
   );

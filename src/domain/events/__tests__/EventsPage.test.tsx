@@ -481,6 +481,7 @@ test('events can be searched with places from user profile', async () => {
   await userEvent.click(
     await screen.findByRole('option', { name: places[0].name!.fi! })
   );
+  await userEvent.click(placesDropdownToggle);
 
   await waitFor(() =>
     expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
@@ -707,4 +708,296 @@ test('past events does not show empty state when query is skipped without data',
   expect(
     screen.queryByText('Menneiden tapahtumien lataaminen epäonnistui')
   ).not.toBeInTheDocument();
+}, 20_000);
+
+test('text and place filters persist in URL and are preserved when opening an event', async () => {
+  const eventName = 'Haettu tapahtuma';
+  const eventDescription = 'Haetun tapahtuma kuvaus';
+  const filteredEventId = 'filtered-event-1';
+  const placeOnlyEventsMock = fakeEvents(1, [
+    {
+      id: 'place-only-event-1',
+      name: fakeLocalizedObject('Paikkahaun tapahtuma'),
+      shortDescription: fakeLocalizedObject('Paikkahaun kuvaus'),
+      description: fakeLocalizedObject('Paikkahaun kuvaus'),
+    },
+  ]);
+  const filteredEventsMock = fakeEvents(1, [
+    {
+      id: filteredEventId,
+      name: fakeLocalizedObject(eventName),
+      shortDescription: fakeLocalizedObject(eventDescription),
+      description: fakeLocalizedObject(eventDescription),
+    },
+  ]);
+
+  const placeFilteredMocks = getApolloMocks().map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              location: places[0].id,
+            },
+          },
+          result: {
+            data: {
+              events: placeOnlyEventsMock,
+            },
+          },
+        }
+      : mock
+  );
+
+  const combinedFilteredMocks = getApolloMocks().map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock.request,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              text: eventName,
+              location: places[0].id,
+            },
+          },
+          result: {
+            data: {
+              events: filteredEventsMock,
+            },
+          },
+        }
+      : mock
+  );
+
+  renderComponent({
+    mocks: [...placeFilteredMocks, ...combinedFilteredMocks],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  // Select a place filter and verify URL updates
+  const placesDropdownToggle = await screen.findByRole('combobox', {
+    name: /Paikat./i,
+  });
+  await userEvent.click(placesDropdownToggle);
+  await userEvent.click(
+    await screen.findByRole('option', { name: places[0].name!.fi! })
+  );
+  await userEvent.click(placesDropdownToggle);
+
+  await waitFor(() =>
+    expect(window.location.search).toContain(`places=${places[0].id}`)
+  );
+
+  // Type a multi-character search string and verify full value + URL updates
+  const searchInput = await screen.findByRole('textbox', {
+    name: /haku/i,
+  });
+  await userEvent.type(searchInput, eventName);
+  expect(searchInput).toHaveValue(eventName);
+
+  await waitFor(() => {
+    const params = new URLSearchParams(window.location.search);
+    expect(params.get('text')).toBe(eventName);
+    expect(params.getAll('places')).toEqual([places[0].id]);
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  // Click event card and verify search params + returnPath are preserved
+  const eventButtons = await screen.findAllByRole('button', {
+    name: new RegExp(eventName, 'i'),
+  });
+  await userEvent.click(eventButtons[0]);
+
+  await waitFor(() =>
+    expect(window.location.pathname).toBe(
+      `/fi/events/${filteredEventId}/summary`
+    )
+  );
+  const summaryParams = new URLSearchParams(window.location.search);
+  expect(summaryParams.get('text')).toBe(eventName);
+  expect(summaryParams.getAll('places')).toEqual([places[0].id]);
+  expect(summaryParams.get('returnPath')).toBe('/');
+}, 20_000);
+
+test('initializes text, places, and pastEventsYear filters from URL params', async () => {
+  const searchText = 'Kuvataide';
+  const targetYear = '2022';
+  const hydratedEventName = 'URL-suodatettu tapahtuma';
+  const hydratedEventsMock = fakeEvents(1, [
+    {
+      name: fakeLocalizedObject(hydratedEventName),
+      shortDescription: fakeLocalizedObject('Kuvaus'),
+    },
+  ]);
+
+  const hydratedMocks = getApolloMocks(Number(targetYear)).map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              text: searchText,
+              location: `${places[0].id},${places[1].id}`,
+            },
+          },
+          result: {
+            data: {
+              events: hydratedEventsMock,
+            },
+          },
+        }
+      : mock
+  );
+
+  const initialUrl =
+    `/?text=${encodeURIComponent(searchText)}` +
+    `&places=${places[0].id}&places=${places[1].id}&pastEventsYear=${targetYear}`;
+
+  renderComponent({
+    routes: [initialUrl],
+    mocks: [
+      ...hydratedMocks,
+      createPastEventsMock({
+        year: targetYear,
+        isCurrentYear: false,
+        events: hydratedEventsMock,
+        variablesOverride: {
+          text: searchText,
+          location: `${places[0].id},${places[1].id}`,
+        },
+      }),
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  const searchInput = await screen.findByRole('textbox', {
+    name: /haku/i,
+  });
+  expect(searchInput).toHaveValue(searchText);
+
+  const yearDropdownToggle = await screen.findByRole('combobox', {
+    name: /Menneiden tapahtumien vuosi/i,
+  });
+  expect(yearDropdownToggle).toHaveTextContent(targetYear);
+
+  const placesDropdownToggle = await screen.findByRole('combobox', {
+    name: /Paikat./i,
+  });
+  await waitFor(() => {
+    expect(placesDropdownToggle).toHaveTextContent(places[0].name!.fi!);
+    expect(placesDropdownToggle).toHaveTextContent(places[1].name!.fi!);
+  });
+
+  expect(await screen.findAllByText(hydratedEventName)).not.toHaveLength(0);
+
+  // Clearing text search removes text param from URL while preserving places
+  await userEvent.clear(searchInput);
+  await waitFor(() => {
+    const params = new URLSearchParams(window.location.search);
+    expect(params.has('text')).toBe(false);
+    expect(params.getAll('places')).toEqual([places[0].id, places[1].id]);
+  });
+}, 20_000);
+
+test('shows and preserves URL-selected place IDs that are not in profile places', async () => {
+  const unknownPlaceId = 'tprek:unknown-123';
+  const combinedLocation = `${places[0].id},${unknownPlaceId}`;
+
+  const unknownPlaceMocks = getApolloMocks().map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              location: unknownPlaceId,
+            },
+          },
+        }
+      : mock
+  );
+
+  const combinedPlaceMocks = getApolloMocks().map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              location: combinedLocation,
+            },
+          },
+        }
+      : mock
+  );
+
+  const singleProfilePlaceMocks = getApolloMocks().map((mock) =>
+    mock.request.query === EventsDocument
+      ? {
+          ...mock,
+          request: {
+            ...mock.request,
+            variables: {
+              ...mock.request.variables,
+              location: places[0].id,
+            },
+          },
+        }
+      : mock
+  );
+
+  renderComponent({
+    routes: [`/?places=${encodeURIComponent(unknownPlaceId)}`],
+    mocks: [
+      ...unknownPlaceMocks,
+      ...combinedPlaceMocks,
+      ...singleProfilePlaceMocks,
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  const placesDropdownToggle = await screen.findByRole('combobox', {
+    name: /Paikat./i,
+  });
+  expect(placesDropdownToggle).toHaveTextContent(unknownPlaceId);
+
+  // Adding a profile place preserves the unknown URL place ID
+  await userEvent.click(placesDropdownToggle);
+  await userEvent.click(
+    await screen.findByRole('option', { name: places[0].name!.fi! })
+  );
+
+  await waitFor(() => {
+    const params = new URLSearchParams(window.location.search);
+    expect(params.getAll('places')).toEqual([places[0].id, unknownPlaceId]);
+  });
+
+  // Unselecting the unknown place removes it from URL while keeping the profile place
+  await userEvent.click(
+    await screen.findByRole('option', { name: unknownPlaceId })
+  );
+
+  await waitFor(() => {
+    const params = new URLSearchParams(window.location.search);
+    expect(params.getAll('places')).toEqual([places[0].id]);
+  });
 }, 20_000);

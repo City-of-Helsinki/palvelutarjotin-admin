@@ -32,7 +32,7 @@ const AppContent = () => {
     <KultusAdminHDSLoginProvider>
       <IdleTimer>
         <ApolloProvider client={apolloClient}>
-          <BrowserRouter>
+          <BrowserRouter useTransitions={false}>
             <OrganisationProvider>
               <RHHCConfigProvider config={rhhcConfig}>
                 <ScrollToTop
