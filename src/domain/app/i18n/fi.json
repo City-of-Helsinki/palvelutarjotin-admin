@@ -607,6 +607,7 @@
   "form": {
     "validation": {
       "number": {
+        "integer": "Arvon tulee olla kokonaisluku",
         "max": "Arvon tulee olla enintään {{max}}",
         "min": "Arvon tulee olla vähintään {{min}}",
         "required": "Tämä kenttä on pakollinen"
@@ -737,7 +738,18 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Takaisin tapahtuman tietoihin",
-    "titleEditOccurrences": "Muokkaa tapahtumakertojen tietoja"
+    "titleEditOccurrences": "Muokkaa tapahtumakertojen tietoja",
+    "enrolmentEndDays": {
+      "title": "Ilmoittautumisen sulkeutuminen",
+      "helperText": "Muutos koskee kaikkia tapahtuman tapahtumakertoja. Arvo 0 tarkoittaa, että ilmoittautuminen sulkeutuu tapahtumakerran alkaessa.",
+      "saveSuccess": "Ilmoittautumisen sulkeutumisaika tallennettu",
+      "saveError": "Ilmoittautumisen sulkeutumisajan tallentaminen epäonnistui",
+      "confirmModal": {
+        "title": "Vahvista muutos",
+        "text": "Haluatko varmasti muuttaa ilmoittautumisen sulkeutumisaikaa? Muutos koskee kaikkia tapahtuman tapahtumakertoja ja tulee voimaan heti. Jo tehdyt ilmoittautumiset eivät muutu.",
+        "confirmButton": "Tallenna muutos"
+      }
+    }
   },
   "occurrences": {
     "actionsDropdown": {

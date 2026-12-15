@@ -4,9 +4,14 @@ import { useParams } from 'react-router';
 
 import BackButton from '../../common/components/backButton/BackButton';
 import LoadingSpinner from '../../common/components/loadingSpinner/LoadingSpinner';
-import { useAddOccurrenceMutation } from '../../generated/graphql';
+import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
+import {
+  useAddOccurrenceMutation,
+  useEditEventMutation,
+} from '../../generated/graphql';
 import useLocale from '../../hooks/useLocale';
 import useNavigate from '../../hooks/useNavigate';
+import { isTestEnv } from '../../utils/envUtils';
 import Container from '../app/layout/Container';
 import PageWrapper from '../app/layout/PageWrapper';
 import { ROUTES } from '../app/routes/constants';
@@ -18,8 +23,14 @@ import {
 import { getEventFields } from '../event/utils';
 import { EnrolmentType } from './constants';
 import styles from './editOccurrencesPage.module.scss';
+import EnrolmentEndDaysFormPart from './enrolmentEndDaysFormPart/EnrolmentEndDaysFormPart';
 import OccurrencesFormPart from './occurrencesFormPart/OccurrencesFormPart';
-import { getEnrolmentType, useBaseEventQuery } from './utils';
+import {
+  getEditEnrolmentEndDaysPayload,
+  getEnrolmentType,
+  hasUpcomingOccurrences,
+  useBaseEventQuery,
+} from './utils';
 
 type Params = {
   id: string;
@@ -30,8 +41,13 @@ const EditOccurrencesPage: React.FC = () => {
   const { pushWithLocale } = useNavigate();
   const { t } = useTranslation();
   const locale = useLocale();
+  const { addNotification } = useNotificationsContext();
 
-  const { data: eventData, loading: loadingEvent } = useBaseEventQuery({
+  const {
+    data: eventData,
+    loading: loadingEvent,
+    refetch: refetchEvent,
+  } = useBaseEventQuery({
     skip: !eventId,
     variables: { id: eventId! },
     fetchPolicy: 'network-only',
@@ -40,10 +56,51 @@ const EditOccurrencesPage: React.FC = () => {
 
   const [createOccurrence, { loading: addOccurrenceLoading }] =
     useAddOccurrenceMutation();
+  const [editEvent, { loading: editEventLoading }] = useEditEventMutation();
 
   const goToEventSummaryPage = () => {
     if (eventId) {
       pushWithLocale(ROUTES.EVENT_SUMMARY.replace(':id', eventId));
+    }
+  };
+
+  const handleSaveEnrolmentEndDays = async (newEnrolmentEndDays: number) => {
+    if (!event) {
+      return;
+    }
+
+    try {
+      const result = await editEvent({
+        // Do not modify cache because EditEvent does not return all Event fields (e.g. location, venue)
+        fetchPolicy: 'no-cache',
+        variables: {
+          event: getEditEnrolmentEndDaysPayload({
+            event,
+            enrolmentEndDays: newEnrolmentEndDays,
+          }),
+        },
+      });
+
+      const statusCode = result.data?.updateEventMutation?.response?.statusCode;
+      if (statusCode !== 200) {
+        throw new Error(`Unexpected status code: ${statusCode}`);
+      }
+
+      await refetchEvent();
+      addNotification({
+        type: 'success',
+        label: t('editOccurrencesPage.enrolmentEndDays.saveSuccess'),
+      });
+    } catch (error) {
+      addNotification({
+        type: 'error',
+        label: t('editOccurrencesPage.enrolmentEndDays.saveError'),
+      });
+      if (!isTestEnv()) {
+        // eslint-disable-next-line no-console
+        console.error('Failed to update enrolmentEndDays', { error });
+      }
+      throw error;
     }
   };
 
@@ -54,6 +111,9 @@ const EditOccurrencesPage: React.FC = () => {
   const isVirtual = event?.location?.id === VIRTUAL_EVENT_LOCATION_ID;
   const isBookable = event?.location?.id === BOOKABLE_TO_SCHOOL_LOCATION_ID;
   const location = event?.location?.id ?? EnrolmentType.Internal;
+  const showEnrolmentEndDaysEditor =
+    enrolmentType === EnrolmentType.Internal &&
+    Boolean(event && hasUpcomingOccurrences(event));
 
   return (
     <PageWrapper title={t('editOccurrencesPage.titleEditOccurrences')}>
@@ -67,6 +127,15 @@ const EditOccurrencesPage: React.FC = () => {
               <div className={styles.headerContainer}>
                 <h1>{eventName}</h1>
               </div>
+              {showEnrolmentEndDaysEditor && (
+                <EnrolmentEndDaysFormPart
+                  enrolmentEndDays={
+                    eventData.event.pEvent.enrolmentEndDays ?? ''
+                  }
+                  loading={editEventLoading}
+                  onSubmit={handleSaveEnrolmentEndDays}
+                />
+              )}
               {enrolmentType && (
                 <OccurrencesFormPart
                   title={t('editOccurrencesPage.titleEditOccurrences')}
@@ -80,7 +149,7 @@ const EditOccurrencesPage: React.FC = () => {
                   isVirtual={isVirtual}
                   isBookable={isBookable}
                   location={location}
-                  disabled={addOccurrenceLoading}
+                  disabled={addOccurrenceLoading || editEventLoading}
                 />
               )}
             </div>
