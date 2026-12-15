@@ -609,6 +609,7 @@
   "form": {
     "validation": {
       "number": {
+        "integer": "Värdet måste vara ett heltal",
         "max": "Maxvärdet är {{max}}",
         "min": "Värdet måste vara minst {{min}}",
         "required": "Obligatoriskt att fylla detta fält"
@@ -739,7 +740,18 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Tillbaka till evenemangsinfo",
-    "titleEditOccurrences": "Redigera evenemangstillfällenas uppgifter"
+    "titleEditOccurrences": "Redigera evenemangstillfällenas uppgifter",
+    "enrolmentEndDays": {
+      "title": "Stängning av anmälan",
+      "helperText": "Ändringen gäller alla evenemangstillfällen för detta evenemang. Värdet 0 innebär att anmälan stänger när evenemangstillfället börjar.",
+      "saveSuccess": "Stängningstid för anmälan sparad",
+      "saveError": "Det gick inte att spara stängningstiden för anmälan",
+      "confirmModal": {
+        "title": "Bekräfta ändringen",
+        "text": "Är du säker på att du vill ändra när anmälan stänger? Ändringen gäller alla evenemangstillfällen och träder i kraft direkt. Redan gjorda anmälningar påverkas inte.",
+        "confirmButton": "Spara ändringen"
+      }
+    }
   },
   "occurrences": {
     "actionsDropdown": {

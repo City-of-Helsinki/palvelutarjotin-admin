@@ -1,4 +1,4 @@
-import { isSameDay, parse as parseDate } from 'date-fns';
+import { isFuture, isSameDay, parse as parseDate } from 'date-fns';
 
 import { LINKEDEVENTS_CONTENT_TYPE } from '../../constants';
 import {
@@ -7,6 +7,7 @@ import {
   OccurrenceFieldsFragment,
   PalvelutarjotinEventTranslationsInput,
   SeatType,
+  UpdateEventMutationInput,
   useEventQuery,
 } from '../../generated/graphql';
 import getLinkedEventsInternalId from '../../utils/getLinkedEventsInternalId';
@@ -232,6 +233,62 @@ export const getEditEventPayload = ({
       mandatoryAdditionalInformation:
         eventData.pEvent.mandatoryAdditionalInformation,
       ...pEventEnrolmentFields[enrolmentType],
+    },
+  };
+};
+
+export const hasUpcomingOccurrences = (event: EventFieldsFragment): boolean =>
+  Boolean(
+    event.pEvent.occurrences?.edges.some(
+      (edge) =>
+        edge?.node &&
+        !edge.node.cancelled &&
+        isFuture(new Date(edge.node.endTime))
+    )
+  );
+
+export const getEditEnrolmentEndDaysPayload = ({
+  event,
+  enrolmentEndDays,
+}: {
+  event: EventFieldsFragment;
+  enrolmentEndDays: number;
+}): UpdateEventMutationInput => {
+  const eventData = omitTypenames(event);
+
+  return {
+    id: eventData.id,
+    name: eventData.name,
+    startTime: eventData.startTime || '',
+    endTime: eventData.endTime,
+    offers: eventData.offers,
+    shortDescription: eventData.shortDescription,
+    description: eventData.description,
+    images: eventData.images.map((image) => ({
+      internalId: image.internalId,
+    })),
+    infoUrl: eventData.infoUrl,
+    audience: eventData.audience.map((keyword) => ({
+      internalId: keyword.internalId,
+    })),
+    inLanguage: eventData.inLanguage.map((lang) => ({
+      internalId: lang.internalId,
+    })),
+    keywords: eventData.keywords.map((keyword) => ({
+      internalId: keyword.internalId,
+    })),
+    ...(eventData.location?.internalId
+      ? {
+          location: {
+            internalId: eventData.location.internalId,
+          },
+        }
+      : null),
+    draft: eventData.publicationStatus === PUBLICATION_STATUS.DRAFT,
+    organisationId: eventData.pEvent.organisation?.id || '',
+    pEvent: {
+      neededOccurrences: eventData.pEvent.neededOccurrences,
+      enrolmentEndDays,
     },
   };
 };

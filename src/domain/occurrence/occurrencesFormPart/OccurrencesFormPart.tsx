@@ -375,7 +375,10 @@ const OccurrencesForm: React.FC<{
       getValidationSchema({
         isVirtual,
         isBookable,
-        enrolmentEndDays: (enrolmentEndDays as number) || undefined,
+        enrolmentEndDays:
+          enrolmentEndDays !== '' && enrolmentEndDays != null
+            ? Number(enrolmentEndDays)
+            : undefined,
         enrolmentStart,
         enrolmentType,
       }),
