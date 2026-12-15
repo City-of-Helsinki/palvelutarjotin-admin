@@ -602,6 +602,7 @@
   "form": {
     "validation": {
       "number": {
+        "integer": "Value must be a whole number",
         "max": "Maximum value is {{max}}",
         "min": "Value must be at least {{min}}",
         "required": "This field is required"
@@ -732,7 +733,18 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Back to event details",
-    "titleEditOccurrences": "Edit occurrence details"
+    "titleEditOccurrences": "Edit occurrence details",
+    "enrolmentEndDays": {
+      "title": "Enrolment closing",
+      "helperText": "Changes apply to all occurrences of this event. A value of 0 means enrolment closes when the occurrence starts.",
+      "saveSuccess": "Enrolment closing time saved",
+      "saveError": "Failed to save enrolment closing time",
+      "confirmModal": {
+        "title": "Confirm change",
+        "text": "Are you sure you want to change when enrolment closes? The change applies to all occurrences of the event and takes effect immediately. Existing enrolments are not affected.",
+        "confirmButton": "Save change"
+      }
+    }
   },
   "occurrences": {
     "actionsDropdown": {

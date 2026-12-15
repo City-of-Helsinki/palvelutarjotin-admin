@@ -1,5 +1,6 @@
 export enum VALIDATION_MESSAGE_KEYS {
   EMAIL = 'form.validation.string.email',
+  NUMBER_INTEGER = 'form.validation.number.integer',
   NUMBER_MIN = 'form.validation.number.min',
   NUMBER_MAX = 'form.validation.number.max',
   NUMBER_REQUIRED = 'form.validation.number.required',
