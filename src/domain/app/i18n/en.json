@@ -523,7 +523,7 @@
     "titleEventSummary": "Event summary",
     "titleEventSummaryHelper": "Click to go to event preview",
     "buttonEditBasicInfo": "Edit basic info",
-    "buttonEditOccurrences": "Edit occurrences",
+    "buttonEditOccurrences": "Edit occurrence details",
     "buttonExportEnrolments": "Download enrolments (CSV)"
   },
   "eventEnrolmentsReport": {
@@ -732,7 +732,7 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Back to event details",
-    "titleEditOccurrences": "Edit occurrences"
+    "titleEditOccurrences": "Edit occurrence details"
   },
   "occurrences": {
     "actionsDropdown": {
@@ -796,7 +796,7 @@
       "textPublishedTime": "Event published",
       "confirmPublicationButton": "Confirm",
       "confirmText1": "Are you sure you want to set publication time?",
-      "confirmText2": "Occurrences cannot be added or modified after the event has been published."
+      "confirmText2": "Published occurrences can no longer be edited. However, you can add new occurrences to the event."
     },
     "textNoComingOccurrences": "No coming event times",
     "titleOccurrences": "Occurrences",
