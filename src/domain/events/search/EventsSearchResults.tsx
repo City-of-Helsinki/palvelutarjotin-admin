@@ -12,16 +12,11 @@ export default function EventsSearchResults() {
     pushWithLocale(ROUTES.EVENT_SUMMARY.replace(':id', id));
   };
 
-  const {
-    loadingUpcomingEvents,
-    loadingPastEvents,
-    loadingEventsWithoutOccurrences,
-  } = useEventsSearchQueryContext();
+  const { loadingUpcomingEvents, loadingEventsWithoutOccurrences } =
+    useEventsSearchQueryContext();
 
   const loadingEvents =
-    loadingUpcomingEvents ||
-    loadingEventsWithoutOccurrences ||
-    loadingPastEvents;
+    loadingUpcomingEvents || loadingEventsWithoutOccurrences;
 
   return (
     <LoadingSpinner isLoading={loadingEvents}>

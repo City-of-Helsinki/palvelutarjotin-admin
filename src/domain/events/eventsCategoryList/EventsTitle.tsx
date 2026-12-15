@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import styles from './eventsCategoryList.module.scss';
 
 export type EventsTitleProps = {
-  count: number;
+  count?: number;
   title: string;
 };
 
@@ -15,12 +15,17 @@ function EventsTitle({
   const { t } = useTranslation();
   return (
     <h2>
-      {title}{' '}
-      <span className={styles.eventCount}>
-        {t('events.textEventCount', {
-          count: count,
-        })}
-      </span>
+      {title}
+      {count !== undefined && (
+        <>
+          {' '}
+          <span className={styles.eventCount}>
+            {t('events.textEventCount', {
+              count: count,
+            })}
+          </span>
+        </>
+      )}
     </h2>
   );
 }

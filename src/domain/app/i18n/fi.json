@@ -515,13 +515,21 @@
       "placesClearButtonAriaLabel": "Tyhjennä kaikki paikat",
       "placesSelectedItemRemoveButtonAriaLabel": "Poista paikka"
     },
+    "pastEventsYearFilter": {
+      "label": "Menneiden tapahtumien vuosi"
+    },
+    "textDraftEventsSortOrder": "Järjestetty vanhimmasta uusimpaan",
     "textEventCount": "{{count}} kpl",
     "textNoComingEvents": "Ei tapahtumia joissa on tulevia tapahtumia-aikoja",
+    "textNoPastEventsForYear": "Ei menneitä tapahtumia vuodelta {{year}}",
+    "textPastEventsSortOrder": "Järjestetty uusimmasta vanhimpaan",
+    "textUpcomingEventsSortOrder": "Järjestetty aikaisimmasta viimeisimpään",
     "title": "Tapahtumat",
     "titleComingEvents": "Tapahtumat",
     "titleEventsWithPastOccurrences": "Menneet tapahtumat",
     "titleEventsWithoutOccurrences": "Julkaisemattomat tapahtumat",
-    "errorFetchMoreEvents": "Tapahtumien lataaminen epäonnistui"
+    "errorFetchMoreEvents": "Tapahtumien lataaminen epäonnistui",
+    "errorLoadPastEvents": "Menneiden tapahtumien lataaminen epäonnistui"
   },
   "eventSummary": {
     "buttonBack": "Takaisin tapahtuma-aikoihin",
