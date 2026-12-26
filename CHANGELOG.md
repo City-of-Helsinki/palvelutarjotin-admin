@@ -4,6 +4,13 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [1.24.0](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.5...palvelutarjotin-admin-v1.24.0) (2026-12-26)
+
+
+### Features
+
+* Update pnpm to version 12.28.0 ([27ddea8](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/27ddea881fbb91aa4b877ea25544bea443224ba5))
+
 ## [1.23.5](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.4...palvelutarjotin-admin-v1.23.5) (2026-12-10)
 
 
