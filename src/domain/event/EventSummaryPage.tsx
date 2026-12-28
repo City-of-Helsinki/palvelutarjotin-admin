@@ -10,6 +10,7 @@ import EditButton from '../../common/components/editButton/EditButton';
 import EventSteps from '../../common/components/EventSteps/EventSteps';
 import FormHelperText from '../../common/components/FormHelperText/FormHelperText';
 import LoadingSpinner from '../../common/components/loadingSpinner/LoadingSpinner';
+import ConfirmationModal from '../../common/components/modal/ConfirmationModal';
 import { useNotificationsContext } from '../../common/components/notificationsContext/hooks/useNotificationsContext';
 import {
   OccurrenceFieldsFragment,
@@ -47,6 +48,8 @@ const EventSummaryPage: React.FC = () => {
   const locale = useLocale();
   const lang = i18n.language;
   const [showAllPastEvents, setShowAllPastEvents] = React.useState(false);
+  const [isExportEnrolmentsModalOpen, setIsExportEnrolmentsModalOpen] =
+    React.useState(false);
   const [loadingOccurrences, setLoadingOccurrences] = React.useState<string[]>(
     []
   );
@@ -124,6 +127,11 @@ const EventSummaryPage: React.FC = () => {
     if (downloadEnrolmentsQuery) {
       return downloadEnrolmentsQuery();
     }
+  };
+
+  const handleConfirmExportEnrolments = () => {
+    setIsExportEnrolmentsModalOpen(false);
+    void downloadEnrolments();
   };
 
   const getEditLink = () => {
@@ -252,11 +260,29 @@ const EventSummaryPage: React.FC = () => {
                 {!isEventDraft && isInternalEnrolment && (
                   <div className={styles.exportEnrolmentsButtonRow}>
                     <Button
-                      onClick={downloadEnrolments}
+                      onClick={() => setIsExportEnrolmentsModalOpen(true)}
                       variant={ButtonVariant.Secondary}
                     >
                       {t('eventSummary.buttonExportEnrolments')}
                     </Button>
+                    <ConfirmationModal
+                      isOpen={isExportEnrolmentsModalOpen}
+                      onConfirm={handleConfirmExportEnrolments}
+                      confirmButtonText={t(
+                        'eventSummary.exportEnrolmentsModal.buttonConfirm'
+                      )}
+                      title={t('eventSummary.exportEnrolmentsModal.title')}
+                      toggleModal={() => setIsExportEnrolmentsModalOpen(false)}
+                    >
+                      <p>
+                        {t(
+                          'eventSummary.exportEnrolmentsModal.personalDataNotice'
+                        )}
+                      </p>
+                      <p>
+                        {t('eventSummary.exportEnrolmentsModal.gdprGuidance')}
+                      </p>
+                    </ConfirmationModal>
                   </div>
                 )}
                 <div className={styles.sectionTitleRow}>
