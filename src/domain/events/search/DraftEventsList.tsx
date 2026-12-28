@@ -21,9 +21,10 @@ export default function DraftEventsList({
   return (
     <EventsCategoryList
       eventsCount={
-        eventsWithoutOccurrencesCount || eventsWithoutOccurrences.length
+        eventsWithoutOccurrencesCount ?? eventsWithoutOccurrences.length
       }
       title={t('events.titleEventsWithoutOccurrences')}
+      subtitle={t('events.textDraftEventsSortOrder')}
       events={eventsWithoutOccurrences}
       onGoToEventSummaryPage={goToEventSummaryPage}
       isLoadingMoreEvents={loadingMoreEventsWithoutOccurrences}

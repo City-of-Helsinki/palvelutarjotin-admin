@@ -516,13 +516,21 @@
       "placesClearButtonAriaLabel": "Radera ut de utvalda platserna",
       "placesSelectedItemRemoveButtonAriaLabel": "Tabort (det här) stället"
     },
+    "pastEventsYearFilter": {
+      "label": "År för tidigare evenemang"
+    },
+    "textDraftEventsSortOrder": "Sorterat från äldsta till nyaste",
     "textEventCount": "{{count}} st",
     "textNoComingEvents": "Inga evenemang med kommande evenemangtider",
+    "textNoPastEventsForYear": "Inga tidigare evenemang för {{year}}",
+    "textPastEventsSortOrder": "Sorterat från nyaste till äldsta",
+    "textUpcomingEventsSortOrder": "Sorterat från tidigaste till senaste",
     "title": "Evenemang",
     "titleComingEvents": "Evenemang",
     "titleEventsWithPastOccurrences": "Tidigare evenemang",
     "titleEventsWithoutOccurrences": "Opublicerat evenemang",
-    "errorFetchMoreEvents": "Det gick inte att ladda evenemangen"
+    "errorFetchMoreEvents": "Det gick inte att ladda evenemangen",
+    "errorLoadPastEvents": "Det gick inte att ladda tidigare evenemang"
   },
   "eventSummary": {
     "buttonBack": "Tillbaka till evenemangstiderna",

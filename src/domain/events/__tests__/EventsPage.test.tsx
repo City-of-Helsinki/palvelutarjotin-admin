@@ -24,6 +24,10 @@ import EventsPage from '../EventsPage';
 
 configure({ defaultHidden: true });
 
+afterEach(() => {
+  vi.useRealTimers();
+});
+
 const places = [
   {
     id: 'placeId1',
@@ -72,7 +76,42 @@ const baseVariables = {
   location: '',
 };
 
-const apolloMocks: MockedResponse[] = [
+const currentYear = new Date().getFullYear();
+
+const pastEventsBaseVariables = {
+  ...baseVariables,
+  sort: EVENT_SORT_KEYS.START_TIME_DESC,
+  publicationStatus: PUBLICATION_STATUS.PUBLIC,
+};
+
+const createPastEventsMock = ({
+  year,
+  events = pastEvents,
+  isCurrentYear = Number(year) === currentYear,
+  variablesOverride = {},
+}: {
+  year: number | string;
+  events?: ReturnType<typeof fakeEvents>;
+  isCurrentYear?: boolean;
+  variablesOverride?: Record<string, unknown>;
+}): MockedResponse => ({
+  request: {
+    query: EventsDocument,
+    variables: {
+      ...pastEventsBaseVariables,
+      start: `${year}-01-01`,
+      end: isCurrentYear ? 'now' : `${year}-12-31`,
+      ...variablesOverride,
+    },
+  },
+  result: {
+    data: {
+      events,
+    },
+  },
+});
+
+const getApolloMocks = (year = currentYear): MockedResponse[] => [
   // upcoming events
   {
     request: {
@@ -104,22 +143,7 @@ const apolloMocks: MockedResponse[] = [
     },
   },
   // past events
-  {
-    request: {
-      query: EventsDocument,
-      variables: {
-        ...baseVariables,
-        start: undefined,
-        end: 'now',
-        publicationStatus: PUBLICATION_STATUS.PUBLIC,
-      },
-    },
-    result: {
-      data: {
-        events: pastEvents,
-      },
-    },
-  },
+  createPastEventsMock({ year, isCurrentYear: true }),
   // active events
   {
     request: {
@@ -210,22 +234,13 @@ const apolloPlaceEventMocks = [
     },
   })),
   // past place events
-  ...places.map(({ id }) => ({
-    request: {
-      query: EventsDocument,
-      variables: {
-        ...baseVariables,
-        location: id,
-        end: 'now',
-        publicationStatus: PUBLICATION_STATUS.PUBLIC,
-      },
-    },
-    result: {
-      data: {
-        events: pastEvents,
-      },
-    },
-  })),
+  ...places.map(({ id }) =>
+    createPastEventsMock({
+      year: currentYear,
+      isCurrentYear: true,
+      variablesOverride: { location: id },
+    })
+  ),
   // draft place events
   ...places.map(({ id }) => ({
     request: {
@@ -244,14 +259,22 @@ const apolloPlaceEventMocks = [
   })),
 ];
 
-const renderComponent = ({ mocks }: { mocks?: MockedResponse[] } = {}) => {
+const renderComponent = ({
+  mocks,
+  routes = ['/'],
+  year,
+}: {
+  mocks?: MockedResponse[];
+  routes?: string[];
+  year?: number;
+} = {}) => {
   vi.spyOn(useOrganisationContext, 'default').mockImplementation(() => ({
     activeOrganisation,
     setActiveOrganisation: vi.fn(),
   }));
   return customRender(<EventsPage />, {
-    mocks: [...apolloMocks, ...(mocks ?? [])],
-    routes: ['/'],
+    mocks: [...(mocks ?? []), ...getApolloMocks(year)],
+    routes,
   });
 };
 
@@ -261,7 +284,7 @@ test('renders events list and load more events button works', async () => {
     .spyOn(console, 'error')
     .mockImplementation(() => {});
 
-  renderComponent();
+  renderComponent({ year: 2020 });
 
   await waitFor(() =>
     expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
@@ -346,7 +369,7 @@ test('events can be searched with text', async () => {
           },
         },
       },
-      ...apolloMocks.map((mock) =>
+      ...getApolloMocks().map((mock) =>
         mock.request.query === EventsDocument
           ? {
               ...mock,
@@ -508,4 +531,180 @@ test('events can be searched with places from user profile', async () => {
   expect(
     await screen.findByText(events[1].eventDescription)
   ).toBeInTheDocument();
+}, 20_000);
+
+test('past events show sort order subtitle, filter by year, and persist in URL', async () => {
+  const previousYear = String(currentYear - 1);
+  const previousYearEventName = 'Edellisen vuoden tapahtuma';
+
+  const previousYearEventsMock = fakeEvents(1, [
+    {
+      name: fakeLocalizedObject(previousYearEventName),
+      shortDescription: fakeLocalizedObject('Edellisen vuoden kuvaus'),
+    },
+  ]);
+
+  renderComponent({
+    mocks: [
+      createPastEventsMock({
+        year: previousYear,
+        events: previousYearEventsMock,
+      }),
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  expect(
+    screen.getByText('Järjestetty aikaisimmasta viimeisimpään')
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText('Järjestetty vanhimmasta uusimpaan')
+  ).toBeInTheDocument();
+  expect(
+    screen.getByText('Järjestetty uusimmasta vanhimpaan')
+  ).toBeInTheDocument();
+
+  const yearDropdownToggle = await screen.findByRole('combobox', {
+    name: /Menneiden tapahtumien vuosi/i,
+  });
+  expect(yearDropdownToggle).toHaveTextContent(String(currentYear));
+
+  // Select previous year
+  await userEvent.click(yearDropdownToggle);
+  await userEvent.click(
+    await screen.findByRole('option', { name: previousYear })
+  );
+
+  expect(await screen.findByText(previousYearEventName)).toBeInTheDocument();
+  expect(window.location.search).toContain(`pastEventsYear=${previousYear}`);
+}, 20_000);
+
+test('past events reads initial year from URL and shows empty state while keeping year selector visible', async () => {
+  const emptyYear = '2022';
+  const fallbackYear = '2021';
+  const fallbackYearEventName = 'Vuoden 2021 tapahtuma';
+
+  renderComponent({
+    routes: [`/?pastEventsYear=${emptyYear}`],
+    mocks: [
+      createPastEventsMock({
+        year: emptyYear,
+        events: fakeEvents(0),
+      }),
+      createPastEventsMock({
+        year: fallbackYear,
+        events: fakeEvents(1, [
+          {
+            name: fakeLocalizedObject(fallbackYearEventName),
+          },
+        ]),
+      }),
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  expect(
+    await screen.findByText(`Ei menneitä tapahtumia vuodelta ${emptyYear}`)
+  ).toBeInTheDocument();
+
+  const yearDropdownToggle = await screen.findByRole('combobox', {
+    name: /Menneiden tapahtumien vuosi/i,
+  });
+  expect(yearDropdownToggle).toHaveTextContent(emptyYear);
+
+  // User can switch from an empty year to another year
+  await userEvent.click(yearDropdownToggle);
+  await userEvent.click(
+    await screen.findByRole('option', { name: fallbackYear })
+  );
+
+  expect(await screen.findByText(fallbackYearEventName)).toBeInTheDocument();
+}, 20_000);
+
+test('past events shows error state instead of empty state when query fails', async () => {
+  const failingYear = '2022';
+  const fallbackYear = '2021';
+  const fallbackYearEventName = 'Vuoden 2021 tapahtuma';
+
+  renderComponent({
+    routes: [`/?pastEventsYear=${failingYear}`],
+    mocks: [
+      {
+        request: {
+          query: EventsDocument,
+          variables: {
+            ...pastEventsBaseVariables,
+            start: `${failingYear}-01-01`,
+            end: `${failingYear}-12-31`,
+          },
+        },
+        error: new Error('Failed to load past events'),
+      },
+      createPastEventsMock({
+        year: fallbackYear,
+        events: fakeEvents(1, [
+          {
+            name: fakeLocalizedObject(fallbackYearEventName),
+          },
+        ]),
+      }),
+    ],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  expect(
+    await screen.findByText('Menneiden tapahtumien lataaminen epäonnistui')
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByText(`Ei menneitä tapahtumia vuodelta ${failingYear}`)
+  ).not.toBeInTheDocument();
+  expect(
+    screen.getByRole('heading', { name: 'Menneet tapahtumat' })
+  ).toBeInTheDocument();
+
+  // User can still switch to another year after an error
+  const yearDropdownToggle = await screen.findByRole('combobox', {
+    name: /Menneiden tapahtumien vuosi/i,
+  });
+  await userEvent.click(yearDropdownToggle);
+  await userEvent.click(
+    await screen.findByRole('option', { name: fallbackYear })
+  );
+
+  expect(await screen.findByText(fallbackYearEventName)).toBeInTheDocument();
+  expect(
+    screen.queryByText('Menneiden tapahtumien lataaminen epäonnistui')
+  ).not.toBeInTheDocument();
+}, 20_000);
+
+test('past events does not show empty state when query is skipped without data', async () => {
+  vi.spyOn(useOrganisationContext, 'default').mockImplementation(() => ({
+    activeOrganisation: null,
+    setActiveOrganisation: vi.fn(),
+  }));
+
+  customRender(<EventsPage />, {
+    mocks: getApolloMocks(),
+    routes: ['/'],
+  });
+
+  await waitFor(() =>
+    expect(screen.queryByTestId('loading-spinner')).not.toBeInTheDocument()
+  );
+
+  expect(
+    screen.queryByText(`Ei menneitä tapahtumia vuodelta ${currentYear}`)
+  ).not.toBeInTheDocument();
+  expect(
+    screen.queryByText('Menneiden tapahtumien lataaminen epäonnistui')
+  ).not.toBeInTheDocument();
 }, 20_000);

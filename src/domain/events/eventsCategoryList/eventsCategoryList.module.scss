@@ -21,3 +21,22 @@
   font-weight: normal;
   margin-left: 0.5rem;
 }
+
+.header {
+  margin-top: var(--spacing-m);
+
+  h2 {
+    margin-bottom: var(--spacing-3-xs);
+  }
+}
+
+.subtitle {
+  margin: 0 0 var(--spacing-s);
+  color: var(--color-black-60);
+  font-size: var(--fontsize-body-s);
+}
+
+.headerActions {
+  max-width: var(--width-input, 18rem);
+  margin-bottom: var(--spacing-s);
+}

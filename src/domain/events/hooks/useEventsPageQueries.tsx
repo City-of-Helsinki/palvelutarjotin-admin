@@ -8,6 +8,7 @@ import useUpcomingEvents from './useUpcomingEvents';
 export default function useEventsPageQueries() {
   const {
     data: upcomingEventsData,
+    error: upcomingEventsError,
     loading: loadingUpcomingEvents,
     isLoadingMore: isLoadingMoreUpcomingEvents,
     hasNextPage: upcomingEventsHasNextPage,
@@ -16,14 +17,19 @@ export default function useEventsPageQueries() {
 
   const {
     data: pastEventsData,
+    error: pastEventsError,
     loading: loadingPastEvents,
     isLoadingMore: loadingMorePastEvents,
     fetchMore: fetchMorePastEvents,
     hasNextPage: pastEventsHasNextPage,
+    pastEventsYear,
+    pastEventsYearOptions,
+    setPastEventsYear,
   } = usePastEvents();
 
   const {
     data: eventsWithoutOccurrencesData,
+    error: eventsWithoutOccurrencesError,
     loading: loadingEventsWithoutOccurrences,
     isLoadingMore: loadingMoreEventsWithoutOccurrences,
     fetchMore: fetchMoreEventsWithoutOccurrences,
@@ -44,16 +50,19 @@ export default function useEventsPageQueries() {
 
   return {
     upcomingEventsData,
+    upcomingEventsError,
     loadingUpcomingEvents,
     isLoadingMoreUpcomingEvents,
     upcomingEventsHasNextPage,
     fetchMoreUpcomingEvents,
     pastEventsData,
+    pastEventsError,
     loadingPastEvents,
     loadingMorePastEvents,
     fetchMorePastEvents,
     pastEventsHasNextPage,
     eventsWithoutOccurrencesData,
+    eventsWithoutOccurrencesError,
     loadingEventsWithoutOccurrences,
     loadingMoreEventsWithoutOccurrences,
     fetchMoreEventsWithoutOccurrences,
@@ -64,5 +73,8 @@ export default function useEventsPageQueries() {
     eventsWithoutOccurrencesCount,
     eventsWithPastOccurrences,
     eventsWithPastOccurrencesCount,
+    pastEventsYear,
+    pastEventsYearOptions,
+    setPastEventsYear,
   };
 }

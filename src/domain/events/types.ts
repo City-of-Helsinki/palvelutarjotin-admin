@@ -7,4 +7,4 @@ export type EventsSearchFormContextType = ReturnType<
 export type EventsSearchQueryContextType = ReturnType<
   typeof useEventsPageQueries
 >;
-export type PlaceOption = { label: string; value: string };
+export type SelectOption = { label: string; value: string };

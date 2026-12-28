@@ -5,12 +5,12 @@ import { useTranslation } from 'react-i18next';
 import useLocale from '../../../hooks/useLocale';
 import useProfilePlaces from '../../../hooks/useProfilePlaces';
 import getLocalizedString from '../../../utils/getLocalizedString';
-import { PlaceOption } from '../types';
+import { SelectOption } from '../types';
 
 export type PlaceSelectorProps = {
   clearable?: boolean;
-  onChange: (selected: PlaceOption[]) => void;
-  value: PlaceOption[];
+  onChange: (selected: SelectOption[]) => void;
+  value: SelectOption[];
 };
 
 function PlaceSelector({
@@ -22,9 +22,9 @@ function PlaceSelector({
   const locale = useLocale();
   const { places } = useProfilePlaces();
 
-  const placeOptions: PlaceOption[] = places
+  const placeOptions: SelectOption[] = places
     ? places.map(
-        (place): PlaceOption => ({
+        (place): SelectOption => ({
           label: getLocalizedString(place.name, locale),
           value: place.id ?? '',
         })

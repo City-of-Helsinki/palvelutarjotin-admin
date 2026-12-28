@@ -21,9 +21,10 @@ export default function UpcomingEventsList({
   return (
     <EventsCategoryList
       eventsCount={
-        eventsWithComingOccurrencesCount || eventsWithComingOccurrences.length
+        eventsWithComingOccurrencesCount ?? eventsWithComingOccurrences.length
       }
       title={t('events.titleComingEvents')}
+      subtitle={t('events.textUpcomingEventsSortOrder')}
       events={eventsWithComingOccurrences}
       onGoToEventSummaryPage={goToEventSummaryPage}
       isLoadingMoreEvents={isLoadingMoreUpcomingEvents}

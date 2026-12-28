@@ -2,7 +2,7 @@ import React from 'react';
 
 import useDebounce from '../../../hooks/useDebounce';
 import useOrganisationContext from '../../organisation/contextProviders/useOrganisationContext';
-import { PlaceOption } from '../types';
+import { SelectOption } from '../types';
 
 /**
  * @protected Should only be called from EventsSearchProvider!
@@ -10,7 +10,7 @@ import { PlaceOption } from '../types';
 export default function useEventsPageContext() {
   const [inputValue, setInputValue] = React.useState('');
 
-  const [placesValue, setPlacesValue] = React.useState<PlaceOption[]>([]);
+  const [placesValue, setPlacesValue] = React.useState<SelectOption[]>([]);
 
   const searchValue = useDebounce(inputValue, 100);
 

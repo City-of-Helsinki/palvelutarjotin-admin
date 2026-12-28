@@ -9,6 +9,8 @@ import {
   useEventsQuery,
 } from '../../generated/graphql';
 import getPageNumberFromUrl from '../../utils/getPageNumberFromUrl';
+import { PAST_EVENTS_START_YEAR } from './constants';
+import { SelectOption } from './types';
 
 export const useEventsQueryHelper = ({
   skip,
@@ -57,4 +59,49 @@ export const useEventsQueryHelper = ({
   };
 
   return { data, fetchMore, isLoadingMore, hasNextPage, ...helpers };
+};
+
+export const getPastEventsYearOptions = (
+  currentYear: number,
+  startYear = PAST_EVENTS_START_YEAR
+): SelectOption[] => {
+  const minYear = Math.min(startYear, currentYear);
+  const options: SelectOption[] = [];
+
+  for (let year = currentYear; year >= minYear; year -= 1) {
+    const yearString = String(year);
+    options.push({ label: yearString, value: yearString });
+  }
+
+  return options;
+};
+
+export const parsePastEventsYearParam = (
+  paramValue: string | null,
+  currentYear: number,
+  startYear = PAST_EVENTS_START_YEAR
+): string => {
+  if (!paramValue || !/^\d{4}$/.test(paramValue)) {
+    return String(currentYear);
+  }
+
+  const parsedYear = Number(paramValue);
+  const minYear = Math.min(startYear, currentYear);
+
+  if (parsedYear < minYear || parsedYear > currentYear) {
+    return String(currentYear);
+  }
+
+  return paramValue;
+};
+
+export const getPastEventsDateRange = (
+  year: string,
+  currentYear: number
+): { start: string; end: string } => {
+  if (Number(year) === currentYear) {
+    return { start: `${year}-01-01`, end: 'now' };
+  }
+
+  return { start: `${year}-01-01`, end: `${year}-12-31` };
 };

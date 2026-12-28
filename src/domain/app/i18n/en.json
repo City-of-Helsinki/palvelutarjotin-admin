@@ -509,13 +509,21 @@
       "placesClearButtonAriaLabel": "Clear place selections",
       "placesSelectedItemRemoveButtonAriaLabel": "Remove place"
     },
+    "pastEventsYearFilter": {
+      "label": "Year of past events"
+    },
+    "textDraftEventsSortOrder": "Sorted from oldest to newest",
     "textEventCount": "{{count}} pcs",
     "textNoComingEvents": "No events with coming event times",
+    "textNoPastEventsForYear": "No past events in {{year}}",
+    "textPastEventsSortOrder": "Sorted from newest to oldest",
+    "textUpcomingEventsSortOrder": "Sorted from earliest to latest",
     "title": "Events",
     "titleComingEvents": "Events",
     "titleEventsWithPastOccurrences": "Past events",
     "titleEventsWithoutOccurrences": "Unpublished events",
-    "errorFetchMoreEvents": "Failed to load more events"
+    "errorFetchMoreEvents": "Failed to load more events",
+    "errorLoadPastEvents": "Failed to load past events"
   },
   "eventSummary": {
     "buttonBack": "Back to occurrences",
