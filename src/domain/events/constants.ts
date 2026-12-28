@@ -4,6 +4,10 @@ export const PAST_EVENTS_START_YEAR = 2020;
 
 export const PAST_EVENTS_YEAR_PARAM = 'pastEventsYear';
 
+export const EVENTS_SEARCH_TEXT_PARAM = 'text';
+
+export const EVENTS_SEARCH_PLACES_PARAM = 'places';
+
 export enum EVENT_SORT_KEYS {
   DURATION = 'duration',
   DURATION_DESC = '-duration',

@@ -7,9 +7,9 @@ import PastEventsList from './PastEventsList';
 import UpcomingEventsList from './UpcomingEventsList';
 
 export default function EventsSearchResults() {
-  const { pushWithLocale } = useNavigate();
+  const { pushWithReturnPath } = useNavigate();
   const goToEventSummaryPage = (id: string) => {
-    pushWithLocale(ROUTES.EVENT_SUMMARY.replace(':id', id));
+    pushWithReturnPath(ROUTES.EVENT_SUMMARY.replace(':id', id));
   };
 
   const { loadingUpcomingEvents, loadingEventsWithoutOccurrences } =

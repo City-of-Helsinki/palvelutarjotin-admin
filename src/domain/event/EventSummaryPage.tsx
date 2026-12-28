@@ -17,6 +17,7 @@ import {
   useDeleteOccurrenceMutation,
   useEventQuery,
 } from '../../generated/graphql';
+import useGoBack from '../../hooks/useGoBack';
 import useLocale from '../../hooks/useLocale';
 import useNavigate from '../../hooks/useNavigate';
 import getLocalizedString from '../../utils/getLocalizedString';
@@ -117,7 +118,7 @@ const EventSummaryPage: React.FC = () => {
     }
   };
 
-  const goToHome = () => pushWithLocale(ROUTES.HOME);
+  const goToHome = useGoBack({ defaultReturnPath: ROUTES.HOME });
 
   // Export CSV file from API reports view
   const downloadEnrolments = () => {

@@ -87,7 +87,10 @@ const EventForm = <T extends FormFields>({
     useKeywordOptions();
   const isPublished =
     eventData?.event?.publicationStatus === PUBLICATION_STATUS.PUBLIC;
-  const goBack = useGoBack({ defaultReturnPath: ROUTES.HOME });
+  const goBack = useGoBack({
+    defaultReturnPath: ROUTES.HOME,
+    pageQueryParams: ['navigatedFrom'],
+  });
 
   const {
     selectedLanguages,

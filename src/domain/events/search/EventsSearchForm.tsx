@@ -10,7 +10,7 @@ import PlaceSelector from './PlaceSelector';
 export default function EventsSearchForm() {
   const { t } = useTranslation();
   const { pushWithLocale } = useNavigate();
-  const { inputValue, setInputValue, placesValue, setPlacesValue } =
+  const { inputValue, setInputValue, placeIds, setPlaceIds } =
     useEventsSearchFormContext();
 
   const goToCreateEventPage = () => {
@@ -33,11 +33,7 @@ export default function EventsSearchForm() {
           />
         </div>
         <div>
-          <PlaceSelector
-            clearable
-            onChange={(places) => setPlacesValue(places)}
-            value={placesValue}
-          />
+          <PlaceSelector clearable onChange={setPlaceIds} value={placeIds} />
         </div>
         <div style={{ marginLeft: 'auto', marginTop: '28px' }}>
           <Button fullWidth={true} onClick={goToCreateEventPage}>

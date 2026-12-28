@@ -75,7 +75,7 @@ export const customRender: CustomRender = (
       <KultusAdminHDSLoginProvider>
         <IdleTimer>
           <MockedProvider mocks={mocks} cache={createApolloCache()}>
-            <BrowserRouter>
+            <BrowserRouter useTransitions={false}>
               <OrganisationProvider>
                 <RHHCConfigProviderWithProvidedApolloClient>
                   {children}
@@ -105,7 +105,7 @@ export const renderWithRoute: CustomRender = (
       <KultusAdminHDSLoginProvider>
         <IdleTimer>
           <MockedProvider mocks={mocks} cache={createApolloCache()}>
-            <BrowserRouter>
+            <BrowserRouter useTransitions={false}>
               <OrganisationProvider>
                 <RHHCConfigProviderWithProvidedApolloClient>
                   <Routes>
