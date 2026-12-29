@@ -342,7 +342,9 @@ it('displays event and occurrences correctly', async () => {
   ).toBeInTheDocument();
 
   expect(
-    await screen.findByRole('link', { name: 'Muokkaa tapahtuma-aikoja' })
+    await screen.findByRole('link', {
+      name: 'Muokkaa tapahtumakertojen tietoja',
+    })
   ).toBeInTheDocument();
 
   expect(
@@ -402,7 +404,7 @@ it('navigates to edit occurrences page when edit occurrences button is clicked',
 
   await userEvent.click(
     await screen.findByRole('link', {
-      name: 'Muokkaa tapahtuma-aikoja',
+      name: 'Muokkaa tapahtumakertojen tietoja',
     })
   );
 
@@ -431,7 +433,7 @@ it('changes edit occurrences button when event has been published', async () => 
 
   await waitFor(() => {
     expect(
-      screen.queryByRole('link', { name: 'Muokkaa tapahtuma-aikoja' })
+      screen.queryByRole('link', { name: 'Muokkaa tapahtumakertojen tietoja' })
     ).toHaveAttribute('href', '/fi/events/eventMockId2/occurrences/edit');
   });
 

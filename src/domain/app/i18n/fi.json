@@ -529,7 +529,7 @@
     "titleEventSummary": "Tapahtuman esikatselu",
     "titleEventSummaryHelper": "Klikkaa koko tapahtuman esikatseluun",
     "buttonEditBasicInfo": "Muokkaa perustietoja",
-    "buttonEditOccurrences": "Muokkaa tapahtuma-aikoja",
+    "buttonEditOccurrences": "Muokkaa tapahtumakertojen tietoja",
     "buttonExportEnrolments": "Lataa ilmoittautumiset (CSV)"
   },
   "eventEnrolmentsReport": {
@@ -737,7 +737,7 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Takaisin tapahtuman tietoihin",
-    "titleEditOccurrences": "Muokkaa tapahtuma-aikoja"
+    "titleEditOccurrences": "Muokkaa tapahtumakertojen tietoja"
   },
   "occurrences": {
     "actionsDropdown": {
@@ -801,7 +801,7 @@
       "confirmModalTitle": "Aseta julkaisuajankohta",
       "confirmPublicationButton": "Vahvista",
       "confirmText1": "Oletko varma, että haluat asettaa julkaisuajankohdan?",
-      "confirmText2": "Tapahtuma-aikoja ei voi lisätä eikä muokata julkaisun jälkeen."
+      "confirmText2": "Julkaistut tapahtuma-ajat eivät ole enää muokattavissa. Voit kuitenkin lisätä uusia tapahtumakertoja tapahtumaan."
     },
     "textNoComingOccurrences": "Ei tulevia tapahtuma-aikoja",
     "titleOccurrences": "Tapahtuma-ajat",

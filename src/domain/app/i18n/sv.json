@@ -530,7 +530,7 @@
     "titleEventSummary": "Sammanfattning av evenemang",
     "titleEventSummaryHelper": "Klicka för förhandsgranskning av evenemanget",
     "buttonEditBasicInfo": "Redigera information",
-    "buttonEditOccurrences": "Redigera evenemangstider",
+    "buttonEditOccurrences": "Redigera evenemangstillfällenas uppgifter",
     "buttonExportEnrolments": "Ladda ner anmälda (CSV)"
   },
   "eventEnrolmentsReport": {
@@ -739,7 +739,7 @@
   },
   "editOccurrencesPage": {
     "buttonBackToSummary": "Tillbaka till evenemangsinfo",
-    "titleEditOccurrences": "Ändra datum för evenemang"
+    "titleEditOccurrences": "Redigera evenemangstillfällenas uppgifter"
   },
   "occurrences": {
     "actionsDropdown": {
@@ -803,7 +803,7 @@
       "textPublishedTime": "Evenemanget har publicerats",
       "confirmPublicationButton": "Bekräfta",
       "confirmText1": "Är du säker på att du vill ange tidpunkten för publicering?",
-      "confirmText2": "Evenemangstider kan inte läggas till eller redigeras efter publicering."
+      "confirmText2": "Publicerade evenemangstider kan inte längre redigeras. Du kan dock lägga till nya evenemangstillfällen till evenemanget."
     },
     "textNoComingOccurrences": "Inga evenemangstider",
     "titleOccurrences": "Evenemangstider",
