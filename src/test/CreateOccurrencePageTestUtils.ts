@@ -498,6 +498,96 @@ export const getUpdateEventMockResponse = ({
   },
 });
 
+export const getEditEnrolmentEndDaysMockResponse = ({
+  enrolmentEndDays,
+  neededOccurrences = 1,
+  draft = false,
+  statusCode = 200,
+  languages = ['fi'],
+  location = true,
+  occurrences,
+}: {
+  enrolmentEndDays: number;
+  neededOccurrences?: number;
+  draft?: boolean;
+  statusCode?: number;
+  languages?: Languages[];
+  location?: boolean;
+  occurrences?: OccurrenceNodeConnection;
+}): MockedResponse => ({
+  request: {
+    query: EditEventDocument,
+    variables: {
+      event: {
+        id: eventId,
+        name: fakeLanguagesObject(eventName, languages),
+        startTime: eventStartTime,
+        endTime: '',
+        offers: [
+          {
+            description: fakeLanguagesObject('description', languages),
+            infoUrl: null,
+            isFree: true,
+            price: fakeLanguagesObject('99,9', languages),
+          },
+        ],
+        shortDescription: fakeLanguagesObject(shortDescription, languages),
+        description: fakeLanguagesObject(description, languages),
+        images: [],
+        infoUrl: fakeLanguagesObject(infoUrl, languages),
+        audience: audienceKeywords.map((k) => ({
+          internalId: getKeywordId(k.id),
+        })),
+        inLanguage: [],
+        keywords: [
+          {
+            internalId: getKeywordId(keywordId),
+          },
+          ...basicKeywords.map((k) => ({ internalId: getKeywordId(k.id) })),
+        ],
+        ...(location
+          ? {
+              location: {
+                internalId: getLinkedEventsInternalId(
+                  LINKEDEVENTS_CONTENT_TYPE.PLACE,
+                  placeId
+                ),
+              },
+            }
+          : null),
+        draft,
+        organisationId,
+        pEvent: {
+          neededOccurrences,
+          enrolmentEndDays,
+        },
+      },
+    },
+  },
+  result: {
+    data: {
+      updateEventMutation: {
+        response: {
+          statusCode,
+          body: fakeEvent({
+            id: eventId,
+            publicationStatus: draft ? 'draft' : 'public',
+            venue: fakeVenue({ id: placeId }),
+            pEvent: fakePEvent({
+              id: pEventId,
+              enrolmentEndDays,
+              neededOccurrences,
+              occurrences: occurrences ?? fakeOccurrences(1, [{ placeId }]),
+            }),
+          }),
+          __typename: 'EventMutationResponse',
+        },
+        __typename: 'UpdateEventMutation',
+      },
+    },
+  },
+});
+
 const getEventResponse = ({
   location,
   autoAcceptance,
@@ -508,6 +598,7 @@ const getEventResponse = ({
   neededOccurrences,
   languages = ['fi'],
   occurrences,
+  publicationStatus = 'draft',
 }: {
   location: Place | null;
   autoAcceptance: boolean;
@@ -518,10 +609,12 @@ const getEventResponse = ({
   neededOccurrences: number;
   languages?: Languages[];
   occurrences?: OccurrenceNodeConnection;
+  publicationStatus?: string;
 }) => ({
   data: {
     event: fakeEvent({
       id: eventId,
+      publicationStatus,
       shortDescription: fakeLocalizedObjectWithMultipleLanguages(
         shortDescription,
         languages
@@ -598,6 +691,7 @@ export const getEventMockedResponse = ({
   neededOccurrences = 1,
   languages = ['fi'],
   occurrences,
+  publicationStatus = 'draft',
 }: {
   location?: boolean;
   autoAcceptance?: boolean;
@@ -608,6 +702,7 @@ export const getEventMockedResponse = ({
   neededOccurrences?: number;
   languages?: Languages[];
   occurrences?: OccurrenceNodeConnection;
+  publicationStatus?: string;
 }): MockedResponse => ({
   request: {
     query: EventDocument,
@@ -626,11 +721,16 @@ export const getEventMockedResponse = ({
     location: location
       ? fakePlace({
           id: placeId,
+          internalId: getLinkedEventsInternalId(
+            LINKEDEVENTS_CONTENT_TYPE.PLACE,
+            placeId
+          ),
           name: fakeLocalizedObject(placeName),
         })
       : null,
     neededOccurrences,
     occurrences,
+    publicationStatus,
   }),
 });
 
