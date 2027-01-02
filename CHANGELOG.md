@@ -4,6 +4,19 @@
 
 All notable changes to this project will be documented in this file. See [Conventional Commits](https://www.conventionalcommits.org/) for commit guidelines.
 
+## [1.24.0](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.5...palvelutarjotin-admin-v1.24.0) (2027-01-02)
+
+
+### Features
+
+* Update pnpm to version 12.28.0 ([27ddea8](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/27ddea881fbb91aa4b877ea25544bea443224ba5))
+
+
+### Dependencies
+
+* Bump axios from 1.20.0 to 1.22.0 ([e72482a](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/e72482a5292e66fbcda5c07a7e1f5b023b8c61e6))
+* Bump vite from 8.3.4 to 8.3.7 ([e88366d](https://github.com/City-of-Helsinki/palvelutarjotin-admin/commit/e88366df28bba39986b0aa0c2d2432164826fe28))
+
 ## [1.23.5](https://github.com/City-of-Helsinki/palvelutarjotin-admin/compare/palvelutarjotin-admin-v1.23.4...palvelutarjotin-admin-v1.23.5) (2026-12-10)
 
 
